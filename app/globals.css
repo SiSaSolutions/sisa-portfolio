@@ -1,37 +1,40 @@
 @import "tailwindcss";
 
 /*
- * SiSa design system
- * ------------------
- * Dark-first, editorial, minimal. A single restrained warm accent.
- * All tokens live here so the brand can be retuned in one place.
+ * SiSa design system — "Ink & Cobalt"
+ * -----------------------------------
+ * Warm, light-first, editorial. A refined cobalt accent used sparingly.
+ * High-impact sections (Selected Work, Contact) opt into `.section-dark`,
+ * which re-scopes the surface/line/text tokens so the same components invert
+ * cleanly. All tokens live here so the brand can be retuned in one place.
  */
 
 @theme {
-  /* Surfaces — refined near-black, not pure black */
-  --color-base: #0b0b0d;
-  --color-surface: #131316;
-  --color-surface-2: #1a1a1e;
-  --color-elevated: #202025;
+  /* Surfaces — warm oat paper, raised whites above it */
+  --color-base: #f5f2ec;
+  --color-surface: #fbfaf6;
+  --color-surface-2: #efebe1;
+  --color-elevated: #ffffff;
 
-  /* Hairlines / borders */
-  --color-line: #26262b;
-  --color-line-strong: #34343a;
+  /* Hairlines / borders — soft warm greys */
+  --color-line: #e4dfd3;
+  --color-line-strong: #d2ccbe;
 
-  /* Text hierarchy — warm white to muted */
-  --color-ink: #f4f1ea;
-  --color-muted: #a5a29b;
-  --color-faint: #8a867d;
+  /* Text hierarchy — warm near-black to muted (all AA on the oat base) */
+  --color-ink: #1a1a1f;
+  --color-muted: #57544e;
+  --color-faint: #6b675f;
 
-  /* Accent — refined champagne amber (not neon, not crypto) */
-  --color-accent: #d8a24e;
-  --color-accent-bright: #e7bd77;
-  --color-accent-ink: #1a1206;
+  /* Accent — refined muted cobalt (not neon, not startup-purple) */
+  --color-accent: #3b47c4; /* solid fills */
+  --color-accent-strong: #2e39a8; /* hover / active on fills */
+  --color-accent-text: #3b47c4; /* accent applied to text; re-scoped on dark */
+  --color-accent-ink: #ffffff; /* text on accent fills */
 
   /* Fonts (values injected at runtime by next/font on <html>) */
   --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-mono: ui-monospace, "SFMono-Regular", monospace;
 
   /* Radii */
   --radius-sm: 0.375rem;
@@ -46,7 +49,7 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   * {
@@ -57,6 +60,16 @@
     -webkit-text-size-adjust: 100%;
     scrollbar-gutter: stable;
     scroll-behavior: smooth;
+    /* Offset anchor landings so sections clear the fixed header (h-16 = 64px,
+       md h-20 = 80px) with ~16px breathing room. Single source of truth for
+       every anchor jump: nav clicks, smooth scroll, and hash deep-links. */
+    scroll-padding-top: 5rem;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-top: 6rem;
+    }
   }
 
   body {
@@ -69,7 +82,7 @@
   }
 
   ::selection {
-    background-color: color-mix(in oklab, var(--color-accent) 30%, transparent);
+    background-color: color-mix(in oklab, var(--color-accent) 22%, transparent);
     color: var(--color-ink);
   }
 
@@ -94,6 +107,28 @@
 }
 
 @layer components {
+  /*
+   * Dark, high-impact section. Re-scopes the palette so descendant components
+   * built on --color-ink / --color-surface / --color-line / .eyebrow invert
+   * automatically. Accent *fills* stay cobalt; accent *text* brightens for
+   * legibility on the dark surface.
+   */
+  .section-dark {
+    --color-base: #16161a;
+    --color-surface: #1e1e23;
+    --color-surface-2: #26262c;
+    --color-elevated: #2c2c33;
+    --color-line: #2f2f36;
+    --color-line-strong: #3d3d45;
+    --color-ink: #f4f1ea;
+    --color-muted: #b4afa6;
+    --color-faint: #928d84;
+    --color-accent-text: #8a93e6;
+
+    background-color: var(--color-base);
+    color: var(--color-ink);
+  }
+
   /* Page gutter + max content width, applied consistently across sections */
   .container-edge {
     width: 100%;
@@ -108,30 +143,31 @@
     }
   }
 
-  /* Small monospaced eyebrow label used above section headings */
+  /* Small uppercase sans eyebrow label used above section headings */
   .eyebrow {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.75rem;
-    letter-spacing: 0.18em;
+    font-weight: 600;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--color-accent);
+    color: var(--color-accent-text);
   }
 
-  /* Fluid editorial display type */
+  /* Fluid editorial display type — calmer than before, used selectively */
   .display-1 {
     font-family: var(--font-display);
     font-weight: 500;
-    line-height: 1.02;
+    line-height: 1.04;
     letter-spacing: -0.02em;
-    font-size: clamp(2.75rem, 1.5rem + 6vw, 6rem);
+    font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
   }
 
   .display-2 {
     font-family: var(--font-display);
     font-weight: 500;
-    line-height: 1.05;
+    line-height: 1.08;
     letter-spacing: -0.015em;
-    font-size: clamp(2rem, 1.2rem + 3.5vw, 3.5rem);
+    font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3.1rem);
   }
 
   /* Hairline divider */
@@ -144,5 +180,49 @@
       var(--color-line-strong),
       transparent
     );
+  }
+
+  /*
+   * Hairline divider with the SiSa mark centered on it — the motif applied as
+   * a quiet structural detail. Expects a mark element as the only child.
+   */
+  .divider-motif {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--color-accent-text);
+  }
+
+  .divider-motif::before,
+  .divider-motif::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--color-line-strong),
+      transparent
+    );
+  }
+
+  /*
+   * Animated paired-line underline — the motif expressed as a hover state.
+   * Draws in from the left on hover / focus.
+   */
+  .link-underline {
+    background-image: linear-gradient(
+      var(--color-accent-text),
+      var(--color-accent-text)
+    );
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1.5px;
+    transition: background-size 0.3s var(--ease-out-soft);
+  }
+
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1.5px;
   }
 }

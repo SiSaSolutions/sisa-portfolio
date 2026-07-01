@@ -15,11 +15,11 @@ export const site = {
 } as const;
 
 export const nav: ReadonlyArray<{ label: string; href: string }> = [
-  { label: "Work", href: "#work" },
-  { label: "Services", href: "#services" },
-  { label: "Engineering", href: "#engineering" },
+  { label: "Home", href: "#top" },
   { label: "About", href: "#about" },
-  { label: "Process", href: "#process" },
+  { label: "Services", href: "#services" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "Work", href: "#work" },
   { label: "Contact", href: "#contact" },
 ];
 
