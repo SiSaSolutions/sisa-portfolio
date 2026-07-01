@@ -1,0 +1,30 @@
+/** Centralized site-wide configuration, navigation, and contact details. */
+
+export const site = {
+  name: "SiSa",
+  /** Used in the <title> template and metadata. */
+  legalName: "SiSa Solutions",
+  tagline: "Digital products, web development, and technology solutions.",
+  description:
+    "SiSa designs and builds custom websites, web applications, and business technology — combining senior engineering discipline with modern, editorial design.",
+  /** Canonical production URL. Set NEXT_PUBLIC_SITE_URL in production. */
+  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  /** Public contact address used for direct email links. */
+  email: "hello@sisasolutions.com",
+  locale: "en_US",
+} as const;
+
+export const nav: ReadonlyArray<{ label: string; href: string }> = [
+  { label: "Work", href: "#work" },
+  { label: "Services", href: "#services" },
+  { label: "Engineering", href: "#engineering" },
+  { label: "About", href: "#about" },
+  { label: "Process", href: "#process" },
+  { label: "Contact", href: "#contact" },
+];
+
+export const socials: ReadonlyArray<{ label: string; href: string }> = [
+  { label: "GitHub", href: "https://github.com/SiSaSolutions" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/" },
+  { label: "Email", href: `mailto:${site.email}` },
+];
