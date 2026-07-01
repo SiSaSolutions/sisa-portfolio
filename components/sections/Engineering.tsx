@@ -16,9 +16,9 @@ export function Engineering() {
                 <span className="eyebrow">Engineering</span>
                 <h2 className="display-2 text-ink">More than a pretty site.</h2>
                 <p className="text-lg leading-relaxed text-muted text-pretty">
-                  SiSa is run by a senior software engineer, so the work is built
-                  on the same foundations as production software — not just a
-                  polished surface.
+                  Breadth across the stack — frontend, application logic, data,
+                  and delivery — with tools chosen to fit the product, not the
+                  other way around.
                 </p>
               </Reveal>
             </div>

@@ -95,6 +95,10 @@ export function Contact() {
                 Tell me a little about your business and what you&apos;re trying
                 to build. I read every message and reply personally.
               </p>
+              <p className="text-base leading-relaxed text-muted text-pretty">
+                Full-stack websites, web applications, and digital experiences
+                — from first conversation through launch.
+              </p>
 
               <a
                 href={`mailto:${site.email}`}

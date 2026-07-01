@@ -15,8 +15,8 @@ export function SelectedWork() {
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <SectionHeading
             eyebrow="Selected work"
-            title="A closer look at recent client builds."
-            description="A small, deliberately curated set of projects — each designed, built, and shipped end to end."
+            title="Selected web products and client builds."
+            description="A curated set of projects — each scoped, designed, and shipped with product and engineering decisions front and center."
           />
           <Reveal
             delay={0.1}

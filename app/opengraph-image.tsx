@@ -55,7 +55,7 @@ export default function OpengraphImage() {
               letterSpacing: "-0.02em",
             }}
           >
-            Websites and web apps for real businesses.
+            Thoughtful, high-performing web products.
           </div>
           <div style={{ display: "flex", fontSize: 30, color: "#57544e" }}>
             {site.tagline}

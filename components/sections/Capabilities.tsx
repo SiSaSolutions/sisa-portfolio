@@ -10,8 +10,8 @@ export function Capabilities() {
       <Container>
         <SectionHeading
           eyebrow="Capabilities"
-          title="What SiSa builds for businesses."
-          description="Design and engineering under one roof — from a first website to the systems that run behind it."
+          title="Full-stack capabilities for web products."
+          description="Practical outcomes across design, engineering, integrations, and delivery — not one-size-fits-all templates."
         />
 
         <div className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">

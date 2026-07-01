@@ -1,56 +1,54 @@
-import { CloudCog, Code2, Gauge, Plug, ShieldCheck } from "lucide-react";
+import { CloudCog, Code2, Database, Server } from "lucide-react";
 import type { EngineeringArea } from "@/types";
 
-/** Engineering depth, grouped so it reads clearly for non-technical visitors. */
+/** Engineering breadth, grouped by capability area with tools as secondary detail. */
 export const engineeringAreas: EngineeringArea[] = [
   {
-    title: "Front-End Engineering",
+    title: "Frontend Engineering",
     icon: Code2,
     items: [
       "React & Next.js",
-      "TypeScript",
-      "Responsive design systems",
-      "Component architecture",
+      "Angular",
+      "TypeScript & JavaScript",
+      "HTML, CSS & Tailwind CSS",
+      "Responsive interfaces",
+      "Component systems",
+      "Accessibility",
+      "Interaction design",
     ],
   },
   {
-    title: "Integrations & APIs",
-    icon: Plug,
+    title: "Backend & Application Development",
+    icon: Server,
     items: [
+      "Python & Node.js",
+      "APIs",
+      "Application logic",
+      "Forms",
       "Third-party integrations",
-      "Forms & email notifications",
-      "Analytics & CRM",
-      "Workflow automation",
+      "Deployment workflows",
     ],
   },
   {
-    title: "Cloud & Delivery",
+    title: "Data & Systems",
+    icon: Database,
+    items: [
+      "MySQL & PostgreSQL",
+      "Spark & Polars",
+      "Structured data handling",
+      "Data workflows",
+      "Performance-minded engineering",
+    ],
+  },
+  {
+    title: "Engineering Delivery",
     icon: CloudCog,
     items: [
-      "Cloud deployment",
-      "Production workflows",
       "GitHub & version control",
-      "CI/CD fundamentals",
-    ],
-  },
-  {
-    title: "Performance & Accessibility",
-    icon: Gauge,
-    items: [
-      "Core Web Vitals",
-      "Accessible interactions",
-      "Responsive layouts",
-      "Progressive enhancement",
-    ],
-  },
-  {
-    title: "Security-Minded Practices",
-    icon: ShieldCheck,
-    items: [
-      "Secure forms & validation",
-      "Spam & bot protection",
-      "Rate limiting",
-      "Production monitoring",
+      "Vercel & cloud deployment",
+      "Production readiness",
+      "Maintainability",
+      "Security-minded implementation",
     ],
   },
 ];

@@ -7,9 +7,9 @@ import { site } from "@/data/site";
 
 const positioning = [
   { label: "Role", value: "Senior Software Engineer" },
-  { label: "Practice", value: "Independent web development" },
-  { label: "Focus", value: "Websites · Web apps · Business tech" },
-  { label: "Stack", value: "Next.js · React · TypeScript" },
+  { label: "Practice", value: "Full-stack web products" },
+  { label: "Focus", value: "Websites · Web apps · Digital experiences" },
+  { label: "Approach", value: "Product-led · End-to-end delivery" },
 ];
 
 export function Hero() {
@@ -19,27 +19,21 @@ export function Hero() {
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
             <Reveal>
-              <span className="inline-flex items-center gap-2 eyebrow">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-                </span>
-                Available for new projects
-              </span>
+              <span className="eyebrow">{site.professionalTitle}</span>
             </Reveal>
 
             <Reveal delay={0.05}>
               <h1 className="display-1 mt-6 max-w-2xl text-balance text-ink">
-                Websites and web apps that give real businesses a serious digital
-                edge.
+                Building thoughtful, high-performing web products and digital
+                experiences.
               </h1>
             </Reveal>
 
             <Reveal delay={0.1}>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted text-pretty">
-                {site.name} is an independent web-development practice run by a
-                senior software engineer. I design and build fast, dependable,
-                well-crafted digital experiences — and stay to support them.
+                I combine product thinking, modern full-stack development, and
+                production-ready execution to turn ideas into polished web
+                experiences.
               </p>
             </Reveal>
 

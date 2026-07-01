@@ -15,14 +15,14 @@ export const projects: Project[] = [
     name: "Fork & Flower Designs",
     industry: "Floral & event design studio",
     summary:
-      "A warm, editorial website that gives a boutique design studio a credible, bookable online presence.",
+      "A warm, editorial web experience that gives a boutique floral studio a credible, bookable online presence.",
     overview:
-      "Fork & Flower Designs needed a website that matched the craft of their in-person work: considered, tactile, and unmistakably their own. The build focuses on clear storytelling, fast load times, and an inquiry path that makes it simple for prospective clients to reach out.",
+      "The studio needed a site that matched the quality of their in-person work — clear storytelling, a straightforward inquiry path, and a responsive layout that reads well on mobile. Built and deployed end to end with attention to performance and polish.",
     services: [
-      "Custom website design",
+      "Custom site design & UX",
       "Responsive front-end build",
-      "Content structure & inquiry flow",
-      "Deployment & launch",
+      "Inquiry flow & contact integration",
+      "Launch & deployment",
     ],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
     status: "Live",
@@ -42,13 +42,13 @@ export const projects: Project[] = [
     name: "Clark Spine",
     industry: "Chiropractic clinic",
     summary:
-      "A clean, trustworthy website for a chiropractic practice, built to make services clear and appointments easy to request.",
+      "A calm, trustworthy website that makes chiropractic services clear and gives patients a simple way to get in touch.",
     overview:
-      "Clark Spine is an in-progress build for a chiropractic clinic. The goal is a calm, professional site that communicates services plainly, reads well on mobile, and gives patients a straightforward way to get in touch — with room to grow into scheduling and richer content.",
+      "An in-progress build focused on plain-language service pages, mobile-first layout, and accessibility-minded implementation — with room to grow into richer content and scheduling later.",
     services: [
-      "Website design & build",
-      "Service and information architecture",
+      "Information architecture",
       "Mobile-first responsive layout",
+      "Service page design & build",
       "Accessibility-minded implementation",
     ],
     stack: ["React", "TypeScript", "Tailwind CSS", "GitHub Pages"],

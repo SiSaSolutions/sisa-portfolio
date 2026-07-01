@@ -1,72 +1,60 @@
 import {
   AppWindow,
-  Compass,
   Gauge,
   LayoutPanelTop,
-  Paintbrush,
-  Server,
-  Target,
+  MonitorSmartphone,
+  RefreshCw,
   Workflow,
 } from "lucide-react";
 import type { Service } from "@/types";
 
-/** Primary offerings — the core of the business. Web & digital first. */
+/** Primary offerings — outcome-focused full-stack capabilities. */
 export const services: Service[] = [
   {
-    title: "Custom Website Design & Development",
+    title: "Full-Stack Web Applications",
     description:
-      "Websites designed and built from scratch to fit your business — not forced into a template.",
-    icon: LayoutPanelTop,
-    points: ["Bespoke design", "Hand-built front end", "Responsive by default"],
-  },
-  {
-    title: "Modern Website Redesigns",
-    description:
-      "Rework an outdated site into something faster, clearer, and easier to maintain.",
-    icon: Paintbrush,
-    points: ["Structure & content review", "Visual refresh", "Faster load times"],
-  },
-  {
-    title: "Business Landing Pages",
-    description:
-      "Focused, high-clarity pages that explain an offer and make the next step obvious.",
-    icon: Target,
-    points: ["Single clear goal", "Concise messaging", "Built to convert"],
-  },
-  {
-    title: "Web Applications & Internal Tools",
-    description:
-      "Interactive apps and internal tools that replace spreadsheets and manual busywork.",
+      "Interactive web apps and internal tools that replace manual work and support real workflows.",
     icon: AppWindow,
-    points: ["Custom workflows", "Dashboards & forms", "Built to scale"],
+    points: ["Custom workflows", "Dashboards & forms", "End-to-end ownership"],
   },
   {
-    title: "Performance, Accessibility & UX",
+    title: "Modern Websites & Digital Experiences",
     description:
-      "Measurable improvements to speed, accessibility, and the everyday feel of your site.",
-    icon: Gauge,
-    points: ["Core Web Vitals", "WCAG-minded fixes", "Cleaner interactions"],
+      "Client-facing sites designed and built to feel polished, credible, and easy to use.",
+    icon: LayoutPanelTop,
+    points: ["Custom design", "Responsive build", "Clear content structure"],
   },
   {
-    title: "Hosting, Deployment & Support",
+    title: "Frontend Systems & Responsive UX",
     description:
-      "Reliable deployment and ongoing care so your site stays fast, current, and online.",
-    icon: Server,
-    points: ["Modern hosting", "Safe deploys", "Ongoing maintenance"],
+      "Interfaces that work well across devices, with thoughtful layout, components, and interaction.",
+    icon: MonitorSmartphone,
+    points: [
+      "Component systems",
+      "Responsive layouts",
+      "Accessible patterns",
+    ],
   },
   {
-    title: "Integrations & Automation",
+    title: "Forms, APIs & Third-Party Integrations",
     description:
-      "Connect forms, email notifications, analytics, CRM, and automation that save you time.",
+      "Connections between your product, users, and the tools you already rely on.",
     icon: Workflow,
-    points: ["Forms & notifications", "Analytics & CRM", "Workflow automation"],
+    points: ["Contact & inquiry flows", "APIs", "CRM, email & analytics"],
   },
   {
-    title: "Technical Consulting",
+    title: "Performance, Accessibility & Deployment",
     description:
-      "Straight answers on choosing, improving, and managing the digital tools you rely on.",
-    icon: Compass,
-    points: ["Tooling decisions", "Technical direction", "Plain-language advice"],
+      "Fast, accessible experiences deployed with production-ready habits.",
+    icon: Gauge,
+    points: ["Core Web Vitals", "WCAG-minded fixes", "Reliable launches"],
+  },
+  {
+    title: "Product Improvements & Ongoing Iteration",
+    description:
+      "Thoughtful updates after launch — fixes, enhancements, and refinements as needs evolve.",
+    icon: RefreshCw,
+    points: ["Content updates", "Small enhancements", "Continued support"],
   },
 ];
 
