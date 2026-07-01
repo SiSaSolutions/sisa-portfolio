@@ -46,7 +46,7 @@ export const packages: Package[] = [
     name: "Site + Care",
     priceLabel: "from $75", // PLACEHOLDER — set your real price
     cadence: "/mo",
-    tagline: "Ongoing hosting, updates, and support after launch.",
+    tagline: "Optional ongoing hosting, updates, and support after launch.",
     features: [
       "Hosting & domain management",
       "Content updates when you need them",
@@ -54,6 +54,8 @@ export const packages: Package[] = [
       "Small enhancements each month",
       "Priority email support",
     ],
+    footnote:
+      "Completely optional — skip the retainer and pay as you go. Any future fixes or enhancements are billed at a flat $75/hour.",
     ctaLabel: "Ask about care plans",
   },
 ];

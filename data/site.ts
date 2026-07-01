@@ -2,6 +2,7 @@
 
 export const site = {
   name: "SiSa",
+  ownerName: "Eddie",
   /** Used in the <title> template and metadata. */
   legalName: "SiSa Solutions",
   tagline: "Digital products, web development, and technology solutions.",

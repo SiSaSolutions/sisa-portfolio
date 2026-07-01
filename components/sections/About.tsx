@@ -1,5 +1,6 @@
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
+import { site } from "@/data/site";
 
 const principles = [
   {
@@ -29,17 +30,21 @@ export function About() {
               </h2>
               <div className="flex flex-col gap-4 text-lg leading-relaxed text-muted text-pretty">
                 <p>
-                  By day, I&apos;m a senior software engineer at a major
-                  telecommunications company, building and maintaining software
-                  that has to be reliable at scale. SiSa is where I bring that
-                  same discipline to independent web development.
+                  I&apos;m {site.ownerName} — by day, a senior software engineer
+                  at a major telecommunications company, building and maintaining
+                  software that has to be reliable at scale. SiSa is where I bring
+                  that same discipline to independent web development.
+                </p>
+                <p>
+                  Because I run a highly focused practice, I only take on one
+                  client build at a time. That keeps timelines clear, communication
+                  direct, and execution dedicated — even alongside my day job.
                 </p>
                 <p>
                   That background shapes how I work: careful planning, clean
-                  implementation, and launches you can trust. Just as important,
-                  I care about clear communication — translating a business idea
-                  into a professional digital experience without leaving you lost
-                  in technical detail.
+                  implementation, and launches you can trust. I care about clear
+                  communication — translating a business idea into a professional
+                  digital experience without leaving you lost in technical detail.
                 </p>
                 <p>
                   The result is work that pairs thoughtful design with technically

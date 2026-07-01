@@ -78,6 +78,8 @@ export interface Package {
   featured?: boolean;
   /** Call-to-action label. Defaults to "Start a project". */
   ctaLabel?: string;
+  /** Optional pricing clarification shown below the feature list. */
+  footnote?: string;
 }
 
 /** A client testimonial. Only real, attributable quotes should ship live. */

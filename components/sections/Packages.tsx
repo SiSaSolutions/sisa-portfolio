@@ -60,6 +60,12 @@ export function Packages() {
                   ))}
                 </ul>
 
+                {pkg.footnote ? (
+                  <p className="mt-5 border-t border-line pt-5 text-xs leading-relaxed text-faint">
+                    {pkg.footnote}
+                  </p>
+                ) : null}
+
                 <Button
                   href="#contact"
                   variant={pkg.featured ? "primary" : "secondary"}

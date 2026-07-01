@@ -155,7 +155,7 @@ export function Contact() {
                 <form
                   noValidate
                   onSubmit={handleSubmit}
-                  className="rounded-[var(--radius-lg)] border border-line bg-surface/40 p-6 md:p-8"
+                  className="relative rounded-[var(--radius-lg)] border border-line bg-surface/40 p-6 md:p-8"
                 >
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <Field
@@ -299,12 +299,15 @@ export function Contact() {
                     </Field>
                   </div>
 
-                  {/* Honeypot — visually hidden, off-screen, ignored by users */}
+                  {/* Honeypot — hidden from humans, left in DOM for bots */}
                   <div
-                    aria-hidden
-                    className="absolute left-[-9999px] top-[-9999px] h-0 w-0 overflow-hidden"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-0 top-0 -z-10 h-px w-px overflow-hidden opacity-0"
                   >
-                    <label htmlFor="company_website">
+                    <label
+                      htmlFor="company_website"
+                      className="absolute h-px w-px overflow-hidden whitespace-nowrap opacity-0"
+                    >
                       Company website (leave blank)
                     </label>
                     <input
@@ -317,6 +320,7 @@ export function Contact() {
                       onChange={(e) =>
                         update("company_website", e.target.value)
                       }
+                      className="absolute h-px w-px overflow-hidden opacity-0"
                     />
                   </div>
 
