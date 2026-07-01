@@ -7,7 +7,7 @@ export function Process() {
   return (
     <section
       id="process"
-      className="scroll-mt-24 border-t border-line bg-surface/30 py-24 md:py-32"
+      className="border-y border-line bg-surface py-24 md:py-32"
     >
       <Container>
         <SectionHeading
@@ -21,10 +21,10 @@ export function Process() {
             <Reveal as="li" key={step.step} delay={index * 0.06}>
               <div className="flex h-full flex-col bg-base p-7">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-sm text-accent">
+                  <span className="font-display text-2xl font-medium text-accent-text">
                     {step.step}
                   </span>
-                  <span className="font-mono text-xs text-faint">
+                  <span className="text-xs font-medium uppercase tracking-wider text-faint">
                     Step {index + 1} of {processSteps.length}
                   </span>
                 </div>

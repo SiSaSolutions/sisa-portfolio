@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn";
 
 export function SelectedWork() {
   return (
-    <section id="work" className="scroll-mt-24 py-24 md:py-32">
+    <section id="work" className="section-dark py-24 md:py-32">
       <Container>
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <SectionHeading
@@ -20,7 +20,7 @@ export function SelectedWork() {
           />
           <Reveal
             delay={0.1}
-            className="hidden font-mono text-sm text-faint md:block"
+            className="hidden text-sm font-medium tabular-nums text-faint md:block"
           >
             {String(projects.length).padStart(2, "0")} projects
           </Reveal>
@@ -43,10 +43,10 @@ export function SelectedWork() {
 
                   <div className={cn("lg:col-span-5", flip && "lg:order-1")}>
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-sm text-accent">
+                      <span className="text-sm font-semibold tabular-nums text-accent-text">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <span className="font-mono text-sm text-faint">
+                      <span className="text-sm tabular-nums text-faint">
                         {project.year}
                       </span>
                       <Badge tone={project.status === "Live" ? "live" : "default"}>
@@ -74,7 +74,7 @@ export function SelectedWork() {
                     <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                       <Link
                         href={`/work/${project.slug}`}
-                        className="group inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-accent"
+                        className="group inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-accent-text"
                       >
                         View case study
                         <ArrowUpRight

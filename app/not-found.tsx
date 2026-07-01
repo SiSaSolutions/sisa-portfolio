@@ -15,7 +15,7 @@ export default function NotFound() {
         </p>
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-accent"
+          className="inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-accent-text"
         >
           <ArrowLeft size={16} />
           Back home

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { Mark } from "@/components/brand/Mark";
 import { nav, site, socials } from "@/data/site";
 
 export function Footer() {
@@ -11,16 +12,16 @@ export function Footer() {
       <Container className="py-16">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <span className="font-display text-2xl font-semibold tracking-tight text-ink">
+            <span className="inline-flex items-center gap-2 font-display text-2xl font-semibold tracking-tight text-ink">
+              <Mark size={22} className="text-accent-text" />
               {site.name}
-              <span className="text-accent">.</span>
             </span>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
               {site.description}
             </p>
             <a
               href={`mailto:${site.email}`}
-              className="mt-6 inline-flex items-center gap-2 text-sm text-ink transition-colors hover:text-accent"
+              className="mt-6 inline-flex items-center gap-2 text-sm text-ink transition-colors hover:text-accent-text"
             >
               {site.email}
               <ArrowUpRight size={14} />
@@ -28,7 +29,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3 md:col-start-7">
-            <h3 className="font-mono text-xs uppercase tracking-wider text-faint">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-faint">
               Explore
             </h3>
             <ul className="mt-4 flex flex-col gap-3">
@@ -46,7 +47,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="font-mono text-xs uppercase tracking-wider text-faint">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-faint">
               Elsewhere
             </h3>
             <ul className="mt-4 flex flex-col gap-3">
@@ -81,7 +82,10 @@ export function Footer() {
             <Link href="/privacy" className="transition-colors hover:text-ink">
               Privacy
             </Link>
-            <span className="font-mono text-xs">Built with Next.js</span>
+            <span className="inline-flex items-center gap-1.5">
+              <Mark size={13} className="text-accent-text" />
+              Built with Next.js
+            </span>
           </div>
         </div>
       </Container>

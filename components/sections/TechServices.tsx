@@ -20,7 +20,7 @@ export function TechServices() {
                   <span className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-md)] border border-line bg-base text-muted">
                     <Wrench size={16} strokeWidth={1.75} />
                   </span>
-                  <span className="font-mono text-xs uppercase tracking-wider text-faint">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-faint">
                     Also available
                   </span>
                 </div>

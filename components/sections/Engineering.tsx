@@ -6,7 +6,7 @@ export function Engineering() {
   return (
     <section
       id="engineering"
-      className="scroll-mt-24 border-y border-line bg-surface/30 py-24 md:py-32"
+      className="border-y border-line bg-surface py-24 md:py-32"
     >
       <Container>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
@@ -32,7 +32,7 @@ export function Engineering() {
                   <Reveal as="li" key={area.title} delay={index * 0.04}>
                     <div className="flex flex-col gap-4 py-7 sm:flex-row sm:gap-8">
                       <div className="flex items-center gap-3 sm:w-64 sm:shrink-0">
-                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-md)] border border-line bg-base text-accent">
+                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-md)] border border-line bg-accent/8 text-accent-text">
                           <Icon size={18} strokeWidth={1.75} />
                         </span>
                         <h3 className="text-base font-semibold text-ink">
@@ -43,7 +43,7 @@ export function Engineering() {
                         {area.items.map((item) => (
                           <li
                             key={item}
-                            className="text-sm text-muted before:mr-2 before:text-accent before:content-['—']"
+                            className="text-sm text-muted before:mr-2 before:text-accent-text before:content-['—']"
                           >
                             {item}
                           </li>

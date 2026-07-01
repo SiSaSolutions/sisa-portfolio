@@ -53,7 +53,7 @@ export default async function CaseStudyPage({
         </Link>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <span className="font-mono text-sm text-faint">{project.year}</span>
+          <span className="text-sm tabular-nums text-faint">{project.year}</span>
           <Badge tone={project.status === "Live" ? "live" : "default"}>
             {project.status}
           </Badge>
@@ -92,7 +92,7 @@ export default async function CaseStudyPage({
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-accent"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-accent-text"
                   >
                     Visit live site
                     <ArrowUpRight size={15} />
@@ -112,7 +112,7 @@ export default async function CaseStudyPage({
           <aside className="lg:col-span-5">
             <div className="flex flex-col gap-8 rounded-[var(--radius-lg)] border border-line bg-surface/40 p-6">
               <div>
-                <h2 className="font-mono text-xs uppercase tracking-wider text-faint">
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-faint">
                   Services
                 </h2>
                 <ul className="mt-3 flex flex-col gap-2">
@@ -124,7 +124,7 @@ export default async function CaseStudyPage({
                 </ul>
               </div>
               <div>
-                <h2 className="font-mono text-xs uppercase tracking-wider text-faint">
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-faint">
                   Stack
                 </h2>
                 <ul className="mt-3 flex flex-wrap gap-2">

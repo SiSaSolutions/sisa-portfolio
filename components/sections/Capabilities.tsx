@@ -6,7 +6,7 @@ import { services } from "@/data/services";
 
 export function Capabilities() {
   return (
-    <section id="services" className="scroll-mt-24 py-24 md:py-32">
+    <section id="services" className="py-24 md:py-32">
       <Container>
         <SectionHeading
           eyebrow="Capabilities"
@@ -24,7 +24,7 @@ export function Capabilities() {
                 as="div"
               >
                 <Card interactive className="h-full p-6">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] border border-line bg-base text-accent">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] border border-line bg-accent/8 text-accent-text">
                     <Icon size={20} strokeWidth={1.75} />
                   </span>
                   <h3 className="mt-5 text-base font-semibold text-ink">
@@ -33,7 +33,7 @@ export function Capabilities() {
                   <p className="mt-2 text-sm leading-relaxed text-muted">
                     {service.description}
                   </p>
-                  <p className="mt-4 font-mono text-xs text-faint">
+                  <p className="mt-4 text-xs text-faint">
                     {service.points.join(" · ")}
                   </p>
                 </Card>

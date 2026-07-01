@@ -17,25 +17,21 @@ import {
 
 type FieldErrors = Partial<Record<keyof ContactInput, string>>;
 
-function labelFor(
-  options: { value: string; label: string }[],
-  value: string,
-): string {
-  return options.find((o) => o.value === value)?.label ?? value;
-}
-
 export function Contact() {
   const [values, setValues] = useState<ContactInput>(contactDefaults);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
 
   function update<K extends keyof ContactInput>(key: K, value: string) {
     setValues((prev) => ({ ...prev, [key]: value }));
     if (errors[key]) setErrors((prev) => ({ ...prev, [key]: undefined }));
   }
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (submitting) return;
 
     // Honeypot: real users never fill this. Silently accept and stop.
     if (values.company_website) {
@@ -55,30 +51,37 @@ export function Contact() {
       return;
     }
 
-    const data = parsed.data;
-    const subject = `New project inquiry — ${data.name}`;
-    const body = [
-      `Name: ${data.name}`,
-      `Email: ${data.email}`,
-      data.organization ? `Business: ${data.organization}` : null,
-      `Project type: ${labelFor(PROJECT_TYPES, data.projectType)}`,
-      `Budget: ${labelFor(BUDGET_RANGES, data.budget)}`,
-      "",
-      data.message,
-    ]
-      .filter((line): line is string => line !== null)
-      .join("\n");
-
-    // Live server-side delivery is intentionally deferred (see SECURITY.md).
-    // Hand off to the visitor's email client — a real action, not a fake send.
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
-      subject,
-    )}&body=${encodeURIComponent(body)}`;
-    setSubmitted(true);
+    // Submit to the server route, which is the real trust boundary and handles
+    // delivery (email + Slack). See app/api/contact/route.ts.
+    setServerError(null);
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(parsed.data),
+      });
+      if (res.ok) {
+        setSubmitted(true);
+      } else {
+        let msg = "Something went wrong. Please try again in a moment.";
+        try {
+          const json = (await res.json()) as { error?: string };
+          if (json?.error) msg = json.error;
+        } catch {
+          /* keep generic message */
+        }
+        setServerError(msg);
+      }
+    } catch {
+      setServerError("Network error. Please check your connection and try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
-    <section id="contact" className="scroll-mt-24 py-24 md:py-32">
+    <section id="contact" className="section-dark py-24 md:py-32">
       <Container>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Invitation */}
@@ -95,7 +98,7 @@ export function Contact() {
 
               <a
                 href={`mailto:${site.email}`}
-                className="inline-flex w-fit items-center gap-2 text-base text-ink transition-colors hover:text-accent"
+                className="inline-flex w-fit items-center gap-2 text-base text-ink transition-colors hover:text-accent-text"
               >
                 {site.email}
                 <ArrowUpRight size={16} />
@@ -317,13 +320,35 @@ export function Contact() {
                     />
                   </div>
 
+                  {serverError ? (
+                    <p
+                      role="alert"
+                      className="mt-6 text-sm text-accent-text"
+                    >
+                      {serverError} You can also email me directly at{" "}
+                      <a
+                        href={`mailto:${site.email}`}
+                        className="underline underline-offset-2"
+                      >
+                        {site.email}
+                      </a>
+                      .
+                    </p>
+                  ) : null}
+
                   <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-xs text-faint">
                       Prefer email? Reach me directly at {site.email}.
                     </p>
-                    <Button type="submit" size="lg" className="w-full sm:w-auto">
-                      Send inquiry
-                      <ArrowUpRight size={16} />
+                    <Button
+                      type="submit"
+                      size="lg"
+                      className="w-full sm:w-auto"
+                      disabled={submitting}
+                      aria-busy={submitting}
+                    >
+                      {submitting ? "Sending…" : "Send inquiry"}
+                      {submitting ? null : <ArrowUpRight size={16} />}
                     </Button>
                   </div>
                 </form>
@@ -353,11 +378,12 @@ function SuccessPanel({
           Thanks{name ? `, ${name.split(" ")[0]}` : ""}.
         </h3>
         <p className="mt-2 max-w-md text-muted">
-          Your email app should have opened with the details ready to send. If it
-          didn&apos;t, email me directly at{" "}
+          Your message is on its way — I read every inquiry and will reply
+          personally, usually within a day or two. Prefer email? Reach me any time
+          at{" "}
           <a
             href={`mailto:${site.email}`}
-            className="text-ink underline underline-offset-2 hover:text-accent"
+            className="text-ink underline underline-offset-2 hover:text-accent-text"
           >
             {site.email}
           </a>
@@ -396,15 +422,13 @@ function Field({
       >
         {label}
         {optional ? (
-          <span className="font-mono text-xs font-normal text-faint">
-            optional
-          </span>
+          <span className="text-xs font-normal text-faint">optional</span>
         ) : null}
-        {required ? <span className="text-accent">*</span> : null}
+        {required ? <span className="text-accent-text">*</span> : null}
       </label>
       {children}
       {error ? (
-        <p id={`${name}-error`} role="alert" className="text-xs text-accent-bright">
+        <p id={`${name}-error`} role="alert" className="text-xs text-accent-text">
           {error}
         </p>
       ) : null}

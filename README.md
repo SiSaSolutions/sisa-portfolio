@@ -4,7 +4,9 @@ The marketing and portfolio website for **SiSa** — a technology and digital
 solutions brand focused on custom websites, web applications, and business
 technology, with secondary hands-on technology services.
 
-Built as a dark-first, editorial, performance- and security-minded site.
+Built as a warm, light-first, editorial, performance- and security-minded site.
+The visual identity ("Ink & Cobalt") and the two alternatives considered are
+documented in [`design-directions.md`](./design-directions.md).
 
 ---
 
@@ -15,7 +17,7 @@ Built as a dark-first, editorial, performance- and security-minded site.
 - **Framer Motion** for subtle, intentional motion only
 - **Zod** for shared client/server form validation
 - **lucide-react** for icons
-- **next/font** for self-hosted fonts (Fraunces, Inter, Geist Mono)
+- **next/font** for self-hosted fonts (Fraunces display serif, Inter sans)
 - Deployed on **Vercel**
 
 ## Requirements
@@ -47,13 +49,18 @@ Copy `.env.example` to `.env.local` and fill in values as needed. Never commit
 `.env.local` or any real secrets. Only `NEXT_PUBLIC_*` variables are exposed to
 the browser — never place secrets in those.
 
-| Variable               | Scope  | Required now | Purpose                                   |
-| ---------------------- | ------ | ------------ | ----------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | Public | No           | Canonical URL for metadata / OG / sitemap |
+| Variable               | Scope  | Required now | Purpose                                     |
+| ---------------------- | ------ | ------------ | ------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | Public | No           | Canonical URL for metadata / OG / sitemap   |
+| `RESEND_API_KEY`       | Secret | For email    | Delivers contact inquiries via Resend       |
+| `CONTACT_TO_EMAIL`     | Secret | For email    | Inbox that inquiries are delivered to       |
+| `CONTACT_FROM_EMAIL`   | Secret | For email    | Verified sender identity                    |
+| `SLACK_WEBHOOK_URL`    | Secret | Optional     | Posts each lead to Slack (+ failure alerts) |
 
-The remaining variables in `.env.example` (email provider, Turnstile, rate
-limiting) are **deferred** and only needed when the production contact form is
-enabled. See [SECURITY.md](./SECURITY.md).
+The contact form needs at least one delivery channel configured (Resend **or**
+Slack) to accept submissions; with neither set it reports "not enabled yet."
+Turnstile and Upstash variables in `.env.example` are **deferred** hardening.
+See [SECURITY.md](./SECURITY.md).
 
 ## Project structure
 
@@ -82,10 +89,33 @@ Content lives in `data/` and is intentionally decoupled from presentation.
 
 ### Replacing placeholder visuals
 
-The two projects ship with clearly-marked SVG placeholders
-(`public/images/*.svg`). Replace them with real screenshots to go live — the
-layout is asset-agnostic, so only the `image` fields in `data/projects.ts`
-change.
+The two projects ship with clearly-marked, on-brand SVG placeholders (each shows
+a `PREVIEW` tag):
+
+| Project           | Placeholder file                      | `data/projects.ts` field       |
+| ----------------- | ------------------------------------- | ------------------------------ |
+| Fork & Flower     | `public/images/fork-and-flower.svg`   | `projects[0].image.src`        |
+| Clark Spine       | `public/images/clark-spine.svg`       | `projects[1].image.src`        |
+
+To go live with real screenshots:
+
+1. Capture each site at a **16:10** ratio (e.g. 1600×1000). PNG or WebP both work.
+2. Drop the file into `public/images/` (e.g. `fork-and-flower.png`).
+3. Point that project's `image.src` at the new file in
+   [`data/projects.ts`](./data/projects.ts) and update `image.width`,
+   `image.height`, and `image.alt`.
+
+The layout is asset-agnostic — `ProjectVisual` renders whatever `image.src`
+points to inside the refined browser frame, and `next/image` optimizes raster
+files automatically (SVGs are served unoptimized). No layout code changes.
+
+### Brand mark
+
+The SiSa mark (two interlocking arcs) lives in
+[`components/brand/Mark.tsx`](./components/brand/Mark.tsx) and inherits
+`currentColor`, so it recolors per surface. The same paths back the favicon
+(`app/icon.svg`) and the Open Graph image (`app/opengraph-image.tsx`). Replace
+these three together if the mark is ever revised.
 
 ## Deployment (Vercel)
 
@@ -101,5 +131,6 @@ yet.
 
 Security is treated as a product requirement. See [SECURITY.md](./SECURITY.md)
 for the threat model, implemented controls, and deferred hardening. The contact
-form is intentionally inert until server-side validation, bot protection, rate
-limiting, and secure email delivery are wired.
+form POSTs to `/api/contact` and delivers via Resend and/or Slack once
+configured (see Environment variables); it is guarded by same-origin, size, rate,
+honeypot, and Zod validation checks. Turnstile bot protection is deferred.

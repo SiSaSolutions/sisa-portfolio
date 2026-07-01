@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { Mark } from "@/components/brand/Mark";
 import { site } from "@/data/site";
 
 const positioning = [
@@ -14,23 +15,8 @@ const positioning = [
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-32 md:pt-40">
-      {/* Subtle technical grid — decorative, low contrast */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.35]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, var(--color-line) 1px, transparent 1px), linear-gradient(to bottom, var(--color-line) 1px, transparent 1px)",
-          backgroundSize: "72px 72px",
-          maskImage:
-            "radial-gradient(120% 90% at 50% 0%, black 30%, transparent 75%)",
-          WebkitMaskImage:
-            "radial-gradient(120% 90% at 50% 0%, black 30%, transparent 75%)",
-        }}
-      />
-
-      <Container className="pb-20 md:pb-28">
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-10">
+      <Container className="pb-20 md:pb-24">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
             <Reveal>
               <span className="inline-flex items-center gap-2 eyebrow">
@@ -43,14 +29,14 @@ export function Hero() {
             </Reveal>
 
             <Reveal delay={0.05}>
-              <h1 className="display-1 mt-6 text-balance text-ink">
-                Websites and web apps that give real businesses a serious
-                digital edge.
+              <h1 className="display-1 mt-6 max-w-2xl text-balance text-ink">
+                Websites and web apps that give real businesses a serious digital
+                edge.
               </h1>
             </Reveal>
 
             <Reveal delay={0.1}>
-              <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted text-pretty">
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted text-pretty">
                 {site.name} is an independent web-development practice run by a
                 senior software engineer. I design and build fast, dependable,
                 well-crafted digital experiences — and stay to support them.
@@ -66,7 +52,7 @@ export function Hero() {
                 <Button href="#work" variant="secondary" size="lg">
                   View Work
                 </Button>
-                <Button href={`mailto:${site.email}`} variant="ghost" size="lg">
+                <Button href="#contact" variant="ghost" size="lg">
                   Contact
                   <ArrowUpRight size={16} />
                 </Button>
@@ -74,42 +60,41 @@ export function Hero() {
             </Reveal>
           </div>
 
-          {/* Editorial technical composition — no stock imagery */}
+          {/* Editorial capability object — human, not a terminal/dashboard */}
           <div className="lg:col-span-5">
             <Reveal delay={0.2}>
-              <div className="rounded-[var(--radius-xl)] border border-line bg-surface/60 p-1">
-                <div className="rounded-[calc(var(--radius-xl)-0.25rem)] border border-line bg-base/60">
-                  <div className="flex items-center gap-2 border-b border-line px-5 py-3.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
-                    <span className="ml-3 font-mono text-xs text-faint">
-                      sisa — profile
-                    </span>
-                  </div>
-                  <dl className="divide-y divide-line">
-                    {positioning.map((row) => (
-                      <div
-                        key={row.label}
-                        className="grid grid-cols-3 gap-4 px-5 py-4"
-                      >
-                        <dt className="font-mono text-xs uppercase tracking-wider text-faint">
-                          {row.label}
-                        </dt>
-                        <dd className="col-span-2 text-sm text-ink">
-                          {row.value}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
+              <div className="rounded-[var(--radius-xl)] border border-line bg-surface p-7 shadow-[0_1px_2px_rgba(26,26,31,0.04),0_12px_32px_-16px_rgba(26,26,31,0.18)] md:p-8">
+                <div className="flex items-center justify-between">
+                  <span className="eyebrow">The practice</span>
+                  <Mark size={22} className="text-accent-text" />
                 </div>
+
+                <dl className="mt-6 flex flex-col divide-y divide-line">
+                  {positioning.map((row) => (
+                    <div
+                      key={row.label}
+                      className="flex items-baseline justify-between gap-6 py-4 first:pt-0 last:pb-0"
+                    >
+                      <dt className="text-xs font-semibold uppercase tracking-wider text-faint">
+                        {row.label}
+                      </dt>
+                      <dd className="text-right text-sm font-medium text-ink">
+                        {row.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             </Reveal>
           </div>
         </div>
       </Container>
 
-      <div className="hairline" />
+      <div className="container-edge">
+        <div className="divider-motif" aria-hidden>
+          <Mark size={20} />
+        </div>
+      </div>
     </section>
   );
 }

@@ -13,14 +13,14 @@ export function Badge({
 }: BadgeProps) {
   const tones: Record<NonNullable<BadgeProps["tone"]>, string> = {
     default: "border-line-strong bg-surface-2 text-muted",
-    accent: "border-accent/30 bg-accent/10 text-accent-bright",
-    live: "border-accent/30 bg-accent/10 text-accent-bright",
+    accent: "border-accent/30 bg-accent/10 text-accent-text",
+    live: "border-accent/40 bg-accent/10 text-accent-text",
   };
 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-xs tracking-wide",
+        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium tracking-wide",
         tones[tone],
         className,
       )}

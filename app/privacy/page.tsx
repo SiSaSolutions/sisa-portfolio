@@ -25,7 +25,7 @@ export default function PrivacyPage() {
         </Link>
 
         <h1 className="display-2 mt-8 text-ink">Privacy Policy</h1>
-        <p className="mt-3 font-mono text-xs uppercase tracking-wider text-faint">
+        <p className="mt-3 text-xs font-medium uppercase tracking-wider text-faint">
           Last updated {updated}
         </p>
 
@@ -98,7 +98,7 @@ export default function PrivacyPage() {
               Questions about this policy? Email us at{" "}
               <a
                 href={`mailto:${site.email}`}
-                className="text-ink underline underline-offset-2 hover:text-accent"
+                className="text-ink underline underline-offset-2 hover:text-accent-text"
               >
                 {site.email}
               </a>
