@@ -8,8 +8,8 @@ Incremental build plan. Checked items are complete.
 - [x] Add dependencies: Framer Motion, Zod, lucide-react, clsx, tailwind-merge
 - [x] `.gitignore` (excludes env/secrets, keeps `.env.example`)
 - [x] Safe `.env.example` (names + comments only)
-- [ ] Initial commit: `chore: initialize SiSa portfolio project`
-- [ ] Create private `SiSaSolutions/sisa-portfolio` remote and push `main`
+- [x] Initial commit: `chore: initialize SiSa portfolio project`
+- [x] Create private `SiSaSolutions/sisa-portfolio` remote and push `main`
 
 ## Phase 1 — Foundation
 
@@ -23,34 +23,44 @@ Incremental build plan. Checked items are complete.
 
 ## Phase 2 — First visual milestone
 
-- [ ] Root layout, metadata defaults, fonts wired
-- [ ] Site shell + accessible Nav + MobileNav
-- [ ] Hero section
-- [ ] Selected Work section + project visual/mockup component
-- [ ] Local placeholder assets
-- [ ] Lint + typecheck clean; responsive review
+- [x] Root layout, metadata defaults, fonts wired
+- [x] Site shell + accessible Nav + MobileNav
+- [x] Hero section
+- [x] Selected Work section + project visual/mockup component
+- [x] Local placeholder assets
+- [x] Lint + typecheck clean; responsive review
 
 ## Phase 3 — Portfolio completion
 
-- [ ] Capabilities (primary services)
-- [ ] Technology Services secondary callout
-- [ ] Engineering Expertise
-- [ ] About (no employer name)
-- [ ] Process (4 steps)
-- [ ] Contact (fields, honeypot, states, privacy notice) — inert
-- [ ] Guarded/disabled `app/api/contact` route stub
-- [ ] Footer
-- [ ] SEO metadata, OG image placeholder, sitemap/robots
-- [ ] Privacy Policy page
-- [ ] Case-study stub route `work/[slug]`
+- [x] Capabilities (primary services)
+- [x] Technology Services secondary callout
+- [x] Engineering Expertise
+- [x] About (no employer name)
+- [x] Process (4 steps)
+- [x] Contact (fields, honeypot, states, privacy notice) — inert (mailto handoff)
+- [x] Guarded/disabled `app/api/contact` route stub
+- [x] Footer
+- [x] SEO metadata, OG image placeholder, sitemap/robots
+- [x] Privacy Policy page
+- [x] Case-study stub route `work/[slug]`
+- [x] Custom 404 page
 
 ## Phase 4 — Final quality, security & production readiness
 
-- [ ] Lint, typecheck, production build, `npm audit`
-- [ ] Verify links, nav, keyboard support, focus states, alt text
-- [ ] Verify no unrestricted remote image domains
-- [ ] Responsive review at common breakpoints
-- [ ] Verify headers/CSP; confirm form is inert & safe
-- [ ] Verify no secrets tracked by Git
-- [ ] Remove dead code; finalize docs
-- [ ] Final implementation + security summary
+- [x] Lint, typecheck, production build, `npm audit`
+- [x] Verify links, nav, keyboard support, focus states, alt text
+- [x] Verify no unrestricted remote image domains (`remotePatterns: []`)
+- [x] Responsive review at common breakpoints
+- [x] Verify headers/CSP in production; confirm form is inert & safe
+- [x] Verify no secrets tracked by Git
+- [x] Remove dead code; finalize docs
+- [x] Final implementation + security summary
+
+## Deferred (documented in SECURITY.md)
+
+- [ ] Contact form live email delivery (Resend or equivalent)
+- [ ] Cloudflare Turnstile verification (server-side)
+- [ ] Persistent, serverless-safe rate limiting
+- [ ] Nonce-based CSP (remove `'unsafe-inline'`)
+- [ ] Replace placeholder project visuals with real screenshots
+- [ ] Dedicated Technology Services page
