@@ -420,5 +420,6 @@ function inputClass(hasError: boolean): string {
 }
 
 function selectClass(hasError: boolean): string {
-  return cn(inputClass(hasError), "appearance-none pr-9");
+  // Keep the native dropdown affordance for clarity and accessibility.
+  return cn(inputClass(hasError), "pr-9");
 }
