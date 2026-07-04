@@ -62,5 +62,5 @@ Incremental build plan. Checked items are complete.
 - [ ] Cloudflare Turnstile verification (server-side)
 - [ ] Persistent, serverless-safe rate limiting
 - [ ] Nonce-based CSP (remove `'unsafe-inline'`)
-- [ ] Replace placeholder project visuals with real screenshots
+- [x] Replace placeholder project visuals with real screenshots
 - [ ] Dedicated Technology Services page

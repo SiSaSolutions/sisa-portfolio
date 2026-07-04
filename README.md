@@ -4,9 +4,11 @@ The marketing and portfolio website for **SiSa** — a technology and digital
 solutions brand focused on custom websites, web applications, and business
 technology, with secondary hands-on technology services.
 
-Built as a warm, light-first, editorial, performance- and security-minded site.
-The visual identity ("Ink & Cobalt") and the two alternatives considered are
-documented in [`design-directions.md`](./design-directions.md).
+Built as an editorial, performance- and security-minded site. The visual
+identity ("Midnight & Copper") pairs cinematic ink-navy sections with warm
+paper editorial sections, a copper accent for CTAs and key metadata, and a
+sea-glass teal reserved for interaction states. Earlier directions considered
+are documented in [`design-directions.md`](./design-directions.md).
 
 ---
 
@@ -87,20 +89,19 @@ Content lives in `data/` and is intentionally decoupled from presentation.
    point the project's `image.src` at it.
 3. Update `image.width`, `image.height`, and `image.alt` to match the asset.
 
-### Replacing placeholder visuals
+### Project visuals
 
-The two projects ship with clearly-marked, on-brand SVG placeholders (each shows
-a `PREVIEW` tag):
+Both projects use real homepage screenshots:
 
-| Project           | Placeholder file                      | `data/projects.ts` field       |
+| Project           | Screenshot file                       | `data/projects.ts` field       |
 | ----------------- | ------------------------------------- | ------------------------------ |
-| Fork & Flower     | `public/images/fork-and-flower.svg`   | `projects[0].image.src`        |
-| Clark Spine       | `public/images/clark-spine.svg`       | `projects[1].image.src`        |
+| Fork & Flower     | `public/images/forkandflower.png`     | `projects[0].image.src`        |
+| Clark Spine       | `public/images/clark-spine.png`       | `projects[1].image.src`        |
 
-To go live with real screenshots:
+To swap in an updated screenshot:
 
-1. Capture each site at a **16:10** ratio (e.g. 1600×1000). PNG or WebP both work.
-2. Drop the file into `public/images/` (e.g. `fork-and-flower.png`).
+1. Capture the site at a **16:10** ratio (e.g. 1600×1000). PNG or WebP both work.
+2. Drop the file into `public/images/`.
 3. Point that project's `image.src` at the new file in
    [`data/projects.ts`](./data/projects.ts) and update `image.width`,
    `image.height`, and `image.alt`.

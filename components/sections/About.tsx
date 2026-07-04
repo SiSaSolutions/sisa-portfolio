@@ -1,85 +1,98 @@
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/ui/Reveal";
-import { Badge } from "@/components/ui/Badge";
+import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { about } from "@/data/about";
 import { AboutHeadshot } from "@/components/sections/AboutHeadshot";
 
-const principles = [
-  {
-    title: "Clear communication",
-    detail: "Plain language, honest timelines, and no jargon for its own sake.",
-  },
-  {
-    title: "Quality execution",
-    detail: "Details handled properly — performance, accessibility, maintainability, and polish.",
-  },
-  {
-    title: "Reliable launches",
-    detail: "Careful, tested releases and support that doesn't disappear.",
-  },
-];
-
-const bodyParagraphs = [
-  "This site highlights the applications, websites, and digital experiences I design and ship independently — from planning and UX through implementation, launch, and improvement.",
-  "I often build with Next.js and React, but they are tools — not the full picture. My experience spans frontend systems, backend application work, databases, APIs, data tooling, and production delivery, with tools chosen to fit the product.",
-  "Because I run a highly focused practice, I only take on one client build at a time. That keeps timelines clear, communication direct, and execution dedicated — even alongside my day job.",
-  "My work is grounded in solving real user and business problems — careful planning, responsive UX, maintainable code, and launches you can trust.",
-];
-
 export function About() {
   return (
-    <section id="about" className="py-24 md:py-32">
+    <section
+      id="about"
+      className="border-y border-line bg-surface py-28 md:py-40"
+    >
       <Container>
-        <Reveal className="flex flex-col gap-6">
-          <span className="eyebrow">About</span>
-          <h2 className="display-2 text-balance text-ink">{about.headline}</h2>
+        {/*
+         * Desktop: headshot rail on the left spanning both rows, header and
+         * narrative on the right. Mobile: headline first, then photo, then
+         * narrative (natural DOM order).
+         */}
+        <div className="grid grid-cols-1 gap-y-12 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-16">
+          {/* Header */}
+          <Reveal className="flex flex-col gap-5 lg:col-span-8 lg:col-start-5">
+            <span className="flex items-center gap-3">
+              <span aria-hidden className="h-px w-6 bg-accent-text/60" />
+              <span className="eyebrow">{about.eyebrow}</span>
+            </span>
+            <h2 className="display-2 text-balance text-ink">
+              {about.headline}
+            </h2>
+          </Reveal>
 
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-4">
+          {/* Headshot + compact credibility */}
+          <div className="lg:col-span-4 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+            <Reveal delay={0.05} variant="scale" className="lg:sticky lg:top-28">
               <AboutHeadshot />
-            </div>
-
-            <div className="flex flex-col gap-5 lg:col-span-8">
-              <p className="text-lg leading-relaxed text-muted text-pretty">
-                {about.intro}
-              </p>
-
-              <ul className="flex flex-wrap gap-2" aria-label="Education and credentials">
-                {about.credentials.map((credential) => (
-                  <li key={credential.label}>
-                    <Badge>{credential.label}</Badge>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Reveal>
-
-        <div className="mt-12 grid grid-cols-1 gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-7">
-            <Reveal delay={0.05}>
-              <div className="flex flex-col gap-4 text-lg leading-relaxed text-muted text-pretty">
-                {bodyParagraphs.map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
-              </div>
             </Reveal>
           </div>
 
-          <div className="lg:col-span-5">
-            <Reveal delay={0.1}>
-              <ul className="flex flex-col divide-y divide-line rounded-[var(--radius-lg)] border border-line bg-surface/40">
-                {principles.map((p) => (
-                  <li key={p.title} className="p-6">
-                    <h3 className="text-base font-semibold text-ink">
-                      {p.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                      {p.detail}
-                    </p>
-                  </li>
+          {/* Narrative, integrated depth, principles */}
+          <div className="lg:col-span-8 lg:col-start-5">
+            <Reveal delay={0.05} className="flex flex-col gap-5">
+              <p className="max-w-2xl text-lg leading-relaxed text-muted text-pretty">
+                {about.intro}
+              </p>
+              {about.narrative.map((paragraph, index) => (
+                <p
+                  key={index}
+                  className="max-w-2xl text-lg leading-relaxed text-muted text-pretty"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </Reveal>
+
+            {/* Integrated engineering depth — editorial list, no cards */}
+            <div className="mt-14">
+              <Reveal>
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-faint">
+                  {about.depth.label}
+                </h3>
+              </Reveal>
+              <RevealGroup as="ul" stagger={0.08} className="mt-3 flex flex-col divide-y divide-line border-t border-line">
+                {about.depth.groups.map((group, index) => (
+                  <RevealItem
+                    as="li"
+                    key={group.title}
+                    className="group grid grid-cols-1 gap-2 py-7 md:grid-cols-12 md:gap-8"
+                  >
+                    <div className="flex items-baseline gap-4 md:col-span-4">
+                      <span
+                        aria-hidden
+                        className="font-display text-sm font-medium tabular-nums text-bronze"
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <h4 className="font-display text-xl font-medium leading-snug text-ink">
+                        {group.title}
+                      </h4>
+                    </div>
+                    <div className="md:col-span-8">
+                      <p className="max-w-xl text-sm leading-relaxed text-muted text-pretty">
+                        {group.description}
+                      </p>
+                      <p className="mt-2.5 text-xs leading-relaxed tracking-wide text-faint">
+                        {group.stack}
+                      </p>
+                    </div>
+                  </RevealItem>
                 ))}
-              </ul>
+              </RevealGroup>
+            </div>
+
+            {/* Principles — single compact callout */}
+            <Reveal delay={0.1} className="mt-4 border-t border-line pt-9">
+              <p className="max-w-xl font-display text-xl font-medium leading-relaxed text-ink text-pretty">
+                {about.principles}
+              </p>
             </Reveal>
           </div>
         </div>

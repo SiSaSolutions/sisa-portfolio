@@ -1,43 +1,66 @@
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/ui/Reveal";
+import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { DrawLine } from "@/components/motion/DrawLine";
 import { processSteps } from "@/data/process";
+
+const stepCircle =
+  "relative z-10 inline-flex h-[27px] w-[27px] shrink-0 items-center justify-center rounded-full border border-line-strong bg-elevated font-display text-[11px] font-medium tracking-wide text-bronze";
 
 export function Process() {
   return (
     <section
       id="process"
-      className="border-y border-line bg-surface py-24 md:py-32"
+      className="border-y border-line bg-surface py-20 md:py-28"
     >
       <Container>
         <SectionHeading
           eyebrow="Process"
           title="A simple path from idea to launch."
           description="Four clear stages, so you always know where the project stands and what happens next."
+          className="max-w-xl gap-3 [&>p]:text-base [&>p]:leading-relaxed"
         />
 
-        <ol className="mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-lg)] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {processSteps.map((step, index) => (
-            <Reveal as="li" key={step.step} delay={index * 0.06}>
-              <div className="flex h-full flex-col bg-base p-7">
-                <div className="flex items-center justify-between">
-                  <span className="font-display text-2xl font-medium text-accent-text">
+        <div className="relative mt-10 md:mt-12">
+          <DrawLine className="absolute inset-x-[13px] top-[13px] hidden h-px bg-line-strong lg:block" />
+
+          <RevealGroup
+            as="ol"
+            stagger={0.12}
+            className="grid grid-cols-1 gap-y-0 lg:grid-cols-4 lg:gap-x-8"
+          >
+            {processSteps.map((step, index) => {
+              const last = index === processSteps.length - 1;
+              return (
+                <RevealItem
+                  as="li"
+                  key={step.step}
+                  className="relative flex gap-5 pb-8 last:pb-0 lg:flex-col lg:gap-0 lg:pb-0"
+                >
+                  {!last ? (
+                    <span
+                      aria-hidden
+                      className="absolute left-[13px] top-8 bottom-0 w-px bg-gradient-to-b from-line-strong to-line lg:hidden"
+                    />
+                  ) : null}
+
+                  <span aria-hidden className={stepCircle}>
                     {step.step}
                   </span>
-                  <span className="text-xs font-medium uppercase tracking-wider text-faint">
-                    Step {index + 1} of {processSteps.length}
-                  </span>
-                </div>
-                <h3 className="mt-6 text-lg font-semibold text-ink">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {step.description}
-                </p>
-              </div>
-            </Reveal>
-          ))}
-        </ol>
+
+                  <div className="min-w-0 lg:mt-5">
+                    <h3 className="text-base font-semibold text-ink">
+                      {step.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted text-pretty">
+                      {step.description}
+                    </p>
+                  </div>
+                </RevealItem>
+              );
+            })}
+          </RevealGroup>
+        </div>
       </Container>
     </section>
   );

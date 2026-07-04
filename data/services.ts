@@ -1,68 +1,51 @@
-import {
-  AppWindow,
-  Gauge,
-  LayoutPanelTop,
-  MonitorSmartphone,
-  RefreshCw,
-  Workflow,
-} from "lucide-react";
 import type { Service } from "@/types";
 
-/** Primary offerings — outcome-focused full-stack capabilities. */
+/** Capabilities section header copy. */
+export const capabilitiesHeading = {
+  eyebrow: "Capabilities",
+  title: "What I can help you build.",
+  description:
+    "From a new product idea to a better version of what already exists, I build digital experiences that are clear, useful, and ready to grow.",
+} as const;
+
+/** Primary offerings — four outcome-focused capability areas. */
 export const services: Service[] = [
   {
-    title: "Full-Stack Web Applications",
+    title: "Digital Products & Web Applications",
     description:
-      "Interactive web apps and internal tools that replace manual work and support real workflows.",
-    icon: AppWindow,
-    points: ["Custom workflows", "Dashboards & forms", "End-to-end ownership"],
-  },
-  {
-    title: "Modern Websites & Digital Experiences",
-    description:
-      "Client-facing sites designed and built to feel polished, credible, and easy to use.",
-    icon: LayoutPanelTop,
-    points: ["Custom design", "Responsive build", "Clear content structure"],
-  },
-  {
-    title: "Frontend Systems & Responsive UX",
-    description:
-      "Interfaces that work well across devices, with thoughtful layout, components, and interaction.",
-    icon: MonitorSmartphone,
+      "Polished, reliable web applications and internal tools that support real user workflows.",
     points: [
-      "Component systems",
-      "Responsive layouts",
-      "Accessible patterns",
+      "Custom workflows",
+      "Dashboards",
+      "Forms",
+      "End-to-end ownership",
     ],
   },
   {
-    title: "Forms, APIs & Third-Party Integrations",
+    title: "Websites That Work for the Business",
     description:
-      "Connections between your product, users, and the tools you already rely on.",
-    icon: Workflow,
-    points: ["Contact & inquiry flows", "APIs", "CRM, email & analytics"],
+      "High-quality marketing sites and digital experiences that feel credible, clear, and easy to use.",
+    points: ["Custom design", "Responsive build", "Clear content structure"],
   },
   {
-    title: "Performance, Accessibility & Deployment",
+    title: "Integrations, Forms & Product Workflows",
     description:
-      "Fast, accessible experiences deployed with production-ready habits.",
-    icon: Gauge,
-    points: ["Core Web Vitals", "WCAG-minded fixes", "Reliable launches"],
+      "The systems behind a product, connected — so leads, users, data, and teams move through the right workflows.",
+    points: ["APIs", "Email", "CRM", "Automations", "Third-party tools"],
   },
   {
-    title: "Product Improvements & Ongoing Iteration",
+    title: "Improvements After Launch",
     description:
-      "Thoughtful updates after launch — fixes, enhancements, and refinements as needs evolve.",
-    icon: RefreshCw,
-    points: ["Content updates", "Small enhancements", "Continued support"],
+      "An existing product made better — stronger UX, performance, accessibility, reliability, and maintainability.",
+    points: ["Refinements", "Fixes", "Optimization", "Production readiness"],
   },
 ];
 
 /** Secondary, future-ready service line. Intentionally de-emphasized. */
 export const techServices = {
-  title: "Technology Services",
+  title: "Technology support",
   description:
-    "Beyond the web, SiSa also offers hands-on hardware and personal tech support for local clients.",
+    "Hands-on help with personal devices, upgrades, troubleshooting, and setup for local clients.",
   items: [
     "Custom PC builds",
     "Hardware upgrades",

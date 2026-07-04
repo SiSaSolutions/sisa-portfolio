@@ -45,7 +45,7 @@ export function ProjectVisual({
   return (
     <div
       className={cn(
-        "group overflow-hidden rounded-[var(--radius-lg)] border border-line-strong bg-surface-2 shadow-2xl shadow-black/30 transition-transform duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1",
+        "group relative overflow-hidden rounded-[var(--radius-lg)] border border-line-strong bg-surface-2 shadow-panel ring-1 ring-white/[0.06] transition-[transform,box-shadow] duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1.5 hover:shadow-card-hover",
         className,
       )}
     >
@@ -73,7 +73,12 @@ export function ProjectVisual({
           unoptimized={isSvg}
           priority={priority}
           sizes="(min-width: 1024px) 45vw, 100vw"
-          className="object-cover object-top transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
+          className="object-cover object-top transition-transform duration-[900ms] ease-[var(--ease-out-soft)] group-hover:scale-[1.025]"
+        />
+        {/* Soft inner glow along the top edge — keeps the frame reading as glass */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 [box-shadow:inset_0_1px_0_rgba(255,255,255,0.08)]"
         />
       </div>
     </div>

@@ -30,9 +30,8 @@ export function Nav() {
       .filter((el): el is HTMLElement => el !== null);
     if (sections.length === 0) return;
 
-    const initial = window.location.hash.slice(1);
-    if (initial && ids.includes(initial)) setActiveId(initial);
-
+    // No explicit hash fast-path needed: the observer delivers initial
+    // intersection state on observe, which covers hash deep-links too.
     const visible = new Map<string, boolean>();
     const observer = new IntersectionObserver(
       (entries) => {
@@ -73,12 +72,15 @@ export function Nav() {
   }, [open]);
 
   return (
+    // Permanent midnight masthead. At the top of the home page it sits flush
+    // against the midnight hero (same base), so it reads as one surface; on
+    // scroll (and on light subpages) it becomes a translucent navy bar.
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
+        "section-dark fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300",
         scrolled || open
-          ? "border-b border-line bg-base/80 backdrop-blur-md"
-          : "border-b border-transparent",
+          ? "border-b border-line bg-base/85 shadow-[0_1px_0_rgba(0,0,0,0.06),0_8px_24px_-20px_rgba(0,0,0,0.6)] backdrop-blur-lg"
+          : "border-b border-transparent bg-base",
       )}
     >
       <nav
@@ -101,17 +103,29 @@ export function Nav() {
           {nav.map((item) => {
             const active = activeId === item.href.slice(1);
             return (
-              <li key={item.href}>
+              <li key={item.href} className="relative">
                 <a
                   href={item.href}
                   aria-current={active ? "location" : undefined}
                   className={cn(
-                    "text-sm transition-colors hover:text-ink",
-                    active ? "text-ink" : "text-muted",
+                    "relative py-1 text-sm transition-colors duration-300 hover:text-ink",
+                    active ? "text-ink" : "link-underline text-muted",
                   )}
                 >
                   {item.label}
                 </a>
+                {active ? (
+                  <motion.span
+                    layoutId="nav-active"
+                    aria-hidden
+                    className="absolute -bottom-1 left-0 right-0 h-[1.5px] rounded-full bg-cool"
+                    transition={
+                      reduce
+                        ? { duration: 0 }
+                        : { duration: 0.4, ease: [0.22, 1, 0.36, 1] }
+                    }
+                  />
+                ) : null}
               </li>
             );
           })}

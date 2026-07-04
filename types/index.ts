@@ -1,5 +1,3 @@
-import type { LucideIcon } from "lucide-react";
-
 /** A curated case study shown in Selected Work. */
 export interface Project {
   /** Stable slug used for the (future) case-study route: /work/[slug] */
@@ -38,16 +36,8 @@ export interface Project {
 export interface Service {
   title: string;
   description: string;
-  icon: LucideIcon;
-  /** Short, concrete deliverables. */
+  /** Short, concrete deliverables rendered as a muted "·"-separated line. */
   points: string[];
-}
-
-/** A grouped set of engineering capabilities. */
-export interface EngineeringArea {
-  title: string;
-  icon: LucideIcon;
-  items: string[];
 }
 
 /** A single step in the client process. */
@@ -66,7 +56,7 @@ export interface SelectOption {
 /** A pricing package / engagement tier shown in the Packages section. */
 export interface Package {
   name: string;
-  /** Anchor price label, e.g. "from $900". PLACEHOLDER — set real pricing. */
+  /** Anchor price label, e.g. "from $600". */
   priceLabel: string;
   /** Optional cadence suffix, e.g. "/mo" or "one-time". */
   cadence?: string;

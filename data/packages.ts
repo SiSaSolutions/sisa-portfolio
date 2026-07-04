@@ -3,10 +3,10 @@ import type { Package } from "@/types";
 /**
  * Pricing packages.
  *
- * ⚠️ PLACEHOLDER PRICING — the `priceLabel` amounts below are example anchors,
- * not your real rates. Set your actual "starting at" numbers before going live.
- * The "from" framing keeps you flexible: it anchors a client's expectations
- * while leaving room to quote each project individually.
+ * "from" pricing keeps the offer flexible: it anchors a client's expectations
+ * while leaving room to quote each project individually. Custom work
+ * (integrations, portals, product builds) is deliberately not itemized here —
+ * it's routed through the Custom Projects callout in the Packages section.
  *
  * Tip: only three tiers, and keep the middle one `featured` — it becomes the
  * default anchor most clients compare against.
@@ -14,48 +14,58 @@ import type { Package } from "@/types";
 export const packages: Package[] = [
   {
     name: "Landing Page",
-    priceLabel: "from $900", // PLACEHOLDER — set your real price
+    priceLabel: "from $600",
     cadence: "one-time",
-    tagline: "A focused one-page site to launch quickly and look credible.",
+    tagline:
+      "A focused one-page site built to help your business launch clearly and look credible.",
     features: [
       "Custom one-page design",
       "Mobile-responsive build",
+      "Up to 5–6 content sections",
       "Contact form that reaches your inbox",
-      "Basic SEO & analytics setup",
-      "Launch & deployment",
+      "Foundational SEO and analytics setup",
+      "Launch and deployment",
     ],
+    footnote:
+      "Best for new businesses, campaigns, and focused service offerings.",
     ctaLabel: "Start a project",
   },
   {
-    name: "Full Website",
-    priceLabel: "from $2,500", // PLACEHOLDER — set your real price
+    name: "Business Website",
+    priceLabel: "from $1,500",
     cadence: "one-time",
-    tagline: "A complete multi-page site for an established business.",
+    tagline:
+      "A tailored multi-page website for businesses ready for a stronger online presence.",
     features: [
       "Everything in Landing Page",
-      "Up to ~6 tailored pages",
+      "Up to 5 tailored pages",
       "Custom design system",
-      "Content structure & copy guidance",
-      "Performance & accessibility pass",
-      "Integrations (booking, email, CRM)",
+      "Clear content structure",
+      "Standard contact and lead-capture setup",
+      "Performance and accessibility pass",
+      "Launch, deployment, and handoff",
     ],
+    footnote:
+      "Best for established businesses that need more than a single-page presence.",
     featured: true,
     ctaLabel: "Start a project",
   },
   {
-    name: "Site + Care",
-    priceLabel: "from $75", // PLACEHOLDER — set your real price
-    cadence: "/mo",
-    tagline: "Optional ongoing hosting, updates, and support after launch.",
+    name: "Site Care",
+    priceLabel: "from $75",
+    cadence: "/month",
+    tagline:
+      "Optional ongoing support for updates, maintenance, and peace of mind after launch.",
     features: [
-      "Hosting & domain management",
-      "Content updates when you need them",
-      "Monitoring, backups & uptime checks",
-      "Small enhancements each month",
+      "Hosting and domain oversight",
+      "Monitoring and uptime checks",
+      "Maintenance and dependency review",
+      "Minor content updates",
       "Priority email support",
+      "Monthly support window",
     ],
     footnote:
-      "Completely optional — skip the retainer and pay as you go. Any future fixes or enhancements are billed at a flat $75/hour.",
-    ctaLabel: "Ask about care plans",
+      "New pages, features, and larger changes are scoped separately.",
+    ctaLabel: "Ask about Site Care",
   },
 ];

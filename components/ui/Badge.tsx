@@ -12,7 +12,7 @@ export function Badge({
   ...props
 }: BadgeProps) {
   const tones: Record<NonNullable<BadgeProps["tone"]>, string> = {
-    default: "border-line-strong bg-surface-2 text-muted",
+    default: "border-line bg-surface text-muted",
     accent: "border-accent/30 bg-accent/10 text-accent-text",
     live: "border-accent/40 bg-accent/10 text-accent-text",
   };
@@ -20,7 +20,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium tracking-wide",
+        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium tracking-wider",
         tones[tone],
         className,
       )}

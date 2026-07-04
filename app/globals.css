@@ -1,35 +1,45 @@
 @import "tailwindcss";
 
 /*
- * SiSa design system — "Ink & Cobalt"
- * -----------------------------------
- * Warm, light-first, editorial. A refined cobalt accent used sparingly.
- * High-impact sections (Selected Work, Contact) opt into `.section-dark`,
- * which re-scopes the surface/line/text tokens so the same components invert
- * cleanly. All tokens live here so the brand can be retuned in one place.
+ * SiSa design system — "Midnight & Copper"
+ * ----------------------------------------
+ * Editorial product-studio identity. Paper-and-ink light sections carry a
+ * deep ink-navy text voice; high-impact sections (Hero, Selected Work,
+ * Contact, Footer) opt into `.section-dark`, a cinematic midnight-navy
+ * re-scope of the same tokens. One warm accent (copper) leads the eye to
+ * CTAs and key metadata; one cool accent (sea-glass teal) is reserved for
+ * interaction feedback — focus rings, form focus, nav markers. All tokens
+ * live here so the brand can be retuned in one place.
  */
 
 @theme {
-  /* Surfaces — warm oat paper, raised whites above it */
-  --color-base: #f5f2ec;
+  /* Surfaces — warm paper page, raised near-whites above it */
+  --color-base: #f4f2ec;
   --color-surface: #fbfaf6;
-  --color-surface-2: #efebe1;
+  --color-surface-2: #ebe8df;
   --color-elevated: #ffffff;
 
-  /* Hairlines / borders — soft warm greys */
-  --color-line: #e4dfd3;
-  --color-line-strong: #d2ccbe;
+  /* Hairlines / borders — soft mineral greys */
+  --color-line: #e1ddd1;
+  --color-line-strong: #cbc6b8;
 
-  /* Text hierarchy — warm near-black to muted (all AA on the oat base) */
-  --color-ink: #1a1a1f;
-  --color-muted: #57544e;
-  --color-faint: #6b675f;
+  /* Text hierarchy — deep ink navy down to slate blue-grey (all AA on paper) */
+  --color-ink: #141d2b;
+  --color-muted: #4c5566;
+  --color-faint: #5d6575;
 
-  /* Accent — refined muted cobalt (not neon, not startup-purple) */
-  --color-accent: #3b47c4; /* solid fills */
-  --color-accent-strong: #2e39a8; /* hover / active on fills */
-  --color-accent-text: #3b47c4; /* accent applied to text; re-scoped on dark */
-  --color-accent-ink: #ffffff; /* text on accent fills */
+  /* Accent — rich copper. CTAs, eyebrows, price highlights, warm hover edges */
+  --color-accent: #a85d33; /* solid fills */
+  --color-accent-strong: #8f4b27; /* hover / active on fills */
+  --color-accent-text: #8f4e2a; /* accent applied to text; re-scoped on dark */
+  --color-accent-ink: #fff9f2; /* warm off-white text on copper fills */
+
+  /* Oxidized copper — muted metallic for numbering and quiet details */
+  --color-bronze: #96522b;
+
+  /* Cool accent — sea-glass teal, reserved for interaction states only:
+     focus rings, form focus, nav active marker, link-underline feedback */
+  --color-cool: #2a6f68;
 
   /* Fonts (values injected at runtime by next/font on <html>) */
   --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
@@ -41,6 +51,16 @@
   --radius-md: 0.625rem;
   --radius-lg: 1rem;
   --radius-xl: 1.5rem;
+
+  /* Elevation — shared shadow vocabulary (resting, hover, hero panels) */
+  --shadow-card: 0 1px 2px rgba(20, 29, 43, 0.04),
+    0 10px 28px -14px rgba(20, 29, 43, 0.14);
+  --shadow-card-hover: 0 1px 2px rgba(20, 29, 43, 0.05),
+    0 20px 44px -20px rgba(20, 29, 43, 0.28);
+  --shadow-panel: 0 1px 2px rgba(20, 29, 43, 0.04),
+    0 28px 64px -28px rgba(20, 29, 43, 0.3);
+  --shadow-accent: 0 1px 2px rgba(20, 29, 43, 0.04),
+    0 18px 40px -22px rgba(168, 93, 51, 0.5);
 
   /* Motion */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -82,13 +102,13 @@
   }
 
   ::selection {
-    background-color: color-mix(in oklab, var(--color-accent) 22%, transparent);
+    background-color: color-mix(in oklab, var(--color-accent) 24%, transparent);
     color: var(--color-ink);
   }
 
-  /* Visible, consistent keyboard focus everywhere */
+  /* Visible, consistent keyboard focus everywhere — the cool accent's job */
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-cool);
     outline-offset: 2px;
     border-radius: var(--radius-sm);
   }
@@ -108,22 +128,32 @@
 
 @layer components {
   /*
-   * Dark, high-impact section. Re-scopes the palette so descendant components
-   * built on --color-ink / --color-surface / --color-line / .eyebrow invert
-   * automatically. Accent *fills* stay cobalt; accent *text* brightens for
-   * legibility on the dark surface.
+   * Dark, high-impact section — cinematic midnight navy. Re-scopes the palette
+   * so descendant components built on --color-ink / --color-surface /
+   * --color-line / .eyebrow invert automatically. Accent *fills* stay copper;
+   * accent *text* brightens for legibility. Cool teal lifts for dark surfaces.
    */
   .section-dark {
-    --color-base: #16161a;
-    --color-surface: #1e1e23;
-    --color-surface-2: #26262c;
-    --color-elevated: #2c2c33;
-    --color-line: #2f2f36;
-    --color-line-strong: #3d3d45;
-    --color-ink: #f4f1ea;
-    --color-muted: #b4afa6;
-    --color-faint: #928d84;
-    --color-accent-text: #8a93e6;
+    --color-base: #0c1420;
+    --color-surface: #111c2c;
+    --color-surface-2: #17243a;
+    --color-elevated: #1d2b42;
+    --color-line: #223247;
+    --color-line-strong: #34475f;
+    --color-ink: #f0ede5;
+    --color-muted: #a9b2c0;
+    --color-faint: #8d98a9;
+    --color-accent-text: #d9a06b;
+    --color-bronze: #cda271;
+    --color-cool: #7fbfb6;
+
+    /* Elevation reads differently on dark — deeper, softer plumes */
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.2),
+      0 12px 32px -14px rgba(0, 0, 0, 0.55);
+    --shadow-card-hover: 0 1px 2px rgba(0, 0, 0, 0.25),
+      0 24px 52px -20px rgba(0, 0, 0, 0.7);
+    --shadow-panel: 0 1px 2px rgba(0, 0, 0, 0.25),
+      0 32px 72px -28px rgba(0, 0, 0, 0.75);
 
     background-color: var(--color-base);
     color: var(--color-ink);
@@ -146,28 +176,36 @@
   /* Small uppercase sans eyebrow label used above section headings */
   .eyebrow {
     font-family: var(--font-sans);
-    font-size: 0.75rem;
+    font-size: 0.71875rem; /* 11.5px */
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--color-accent-text);
   }
 
-  /* Fluid editorial display type — calmer than before, used selectively */
+  /* Fluid editorial display type — expressive at the hero, calm elsewhere */
   .display-1 {
     font-family: var(--font-display);
     font-weight: 500;
-    line-height: 1.04;
-    letter-spacing: -0.02em;
-    font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    font-size: clamp(2.75rem, 1.45rem + 4.8vw, 5rem);
   }
 
   .display-2 {
     font-family: var(--font-display);
     font-weight: 500;
-    line-height: 1.08;
-    letter-spacing: -0.015em;
-    font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3.1rem);
+    line-height: 1.06;
+    letter-spacing: -0.018em;
+    font-size: clamp(2rem, 1.35rem + 2.8vw, 3.35rem);
+  }
+
+  .display-3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    font-size: clamp(1.4rem, 1.15rem + 1.2vw, 2rem);
   }
 
   /* Hairline divider */
@@ -207,14 +245,11 @@
   }
 
   /*
-   * Animated paired-line underline — the motif expressed as a hover state.
-   * Draws in from the left on hover / focus.
+   * Animated paired-line underline — interaction feedback, so it draws in the
+   * cool accent. Slides from the left on hover / focus.
    */
   .link-underline {
-    background-image: linear-gradient(
-      var(--color-accent-text),
-      var(--color-accent-text)
-    );
+    background-image: linear-gradient(var(--color-cool), var(--color-cool));
     background-repeat: no-repeat;
     background-position: 0 100%;
     background-size: 0% 1.5px;
@@ -224,5 +259,73 @@
   .link-underline:hover,
   .link-underline:focus-visible {
     background-size: 100% 1.5px;
+  }
+
+  /*
+   * Atmosphere — quiet texture and light. Each is a decorative overlay meant
+   * for `position: relative` parents; all are non-interactive.
+   */
+
+  /* Soft photographic grain. Barely-there on light, slightly stronger on dark. */
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0.5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.05'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .section-dark .grain::before {
+    opacity: 0.9;
+  }
+
+  /*
+   * Faint architectural grid — fine linework that fades out radially so it
+   * reads as drafting-paper structure, not decoration.
+   */
+  .bg-grid-arch {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(
+        var(--color-line) 1px,
+        transparent 1px
+      ),
+      linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(
+      ellipse 90% 80% at 60% 0%,
+      black 0%,
+      transparent 70%
+    );
+    opacity: 0.55;
+  }
+
+  /* Slow ambient glow — one soft light source, drifting almost imperceptibly. */
+  .glow-ambient {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle at center,
+      color-mix(in oklab, var(--color-accent) 14%, transparent),
+      transparent 65%
+    );
+    filter: blur(48px);
+    animation: glow-drift 18s var(--ease-in-out-soft) infinite alternate;
+  }
+
+  @keyframes glow-drift {
+    from {
+      transform: translate3d(-4%, -2%, 0) scale(1);
+      opacity: 0.7;
+    }
+    to {
+      transform: translate3d(4%, 3%, 0) scale(1.08);
+      opacity: 1;
+    }
   }
 }

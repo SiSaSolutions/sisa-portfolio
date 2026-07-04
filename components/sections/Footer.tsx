@@ -8,8 +8,9 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-line bg-surface/40">
-      <Container className="py-16">
+    // Midnight bookend — one plane lighter than the contact section above it
+    <footer className="section-dark border-t border-line bg-surface">
+      <Container className="py-20">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <span className="inline-flex items-center gap-2 font-display text-2xl font-semibold tracking-tight text-ink">
@@ -21,10 +22,13 @@ export function Footer() {
             </p>
             <a
               href={`mailto:${site.email}`}
-              className="mt-6 inline-flex items-center gap-2 text-sm text-ink transition-colors hover:text-accent-text"
+              className="group mt-6 inline-flex items-center gap-2 text-sm text-ink transition-colors hover:text-accent-text"
             >
-              {site.email}
-              <ArrowUpRight size={14} />
+              <span className="link-underline">{site.email}</span>
+              <ArrowUpRight
+                size={14}
+                className="transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
             </a>
           </div>
 
@@ -37,7 +41,7 @@ export function Footer() {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="text-sm text-muted transition-colors hover:text-ink"
+                    className="link-underline text-sm text-muted transition-colors hover:text-ink"
                   >
                     {item.label}
                   </a>
@@ -74,7 +78,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-line pt-8 text-sm text-faint sm:flex-row sm:items-center sm:justify-between">
+        <div className="divider-motif mt-16" aria-hidden>
+          <Mark size={16} />
+        </div>
+
+        <div className="mt-8 flex flex-col gap-4 text-sm text-faint sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {year} {site.legalName}. All rights reserved.
           </p>
