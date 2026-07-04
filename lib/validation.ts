@@ -4,86 +4,111 @@ import type { SelectOption } from "@/types";
 /**
  * Shared contact-form schema.
  *
- * This is the single source of truth for validation and is imported by BOTH
- * the client form and the (future) server route handler. The client copy
- * improves UX; the server copy is the real trust boundary — client validation
- * is never sufficient on its own.
+ * Single source of truth for validation, imported by BOTH the client form and
+ * the server route. The client copy improves UX; the SERVER copy is the real
+ * trust boundary — client validation is never sufficient on its own.
+ *
+ * The Turnstile token is intentionally NOT part of this schema: it is handled
+ * separately in the route so this object can stay `.strict()` (unknown keys
+ * rejected) for the human-entered fields.
  */
 
-export const PROJECT_TYPES: SelectOption[] = [
-  { value: "new-website", label: "New website" },
-  { value: "redesign", label: "Website redesign" },
-  { value: "landing-page", label: "Landing page" },
-  { value: "web-app", label: "Web application / internal tool" },
-  { value: "integration", label: "Integration or automation" },
-  { value: "consulting", label: "Technical consulting" },
-  { value: "tech-services", label: "Technology services (PC / hardware)" },
-  { value: "other", label: "Something else" },
-];
-
-export const BUDGET_RANGES: SelectOption[] = [
-  { value: "under-2k", label: "Under $2,000" },
-  { value: "2k-5k", label: "$2,000 – $5,000" },
-  { value: "5k-10k", label: "$5,000 – $10,000" },
-  { value: "10k-plus", label: "$10,000+" },
+export const INTEREST_OPTIONS: SelectOption[] = [
+  { value: "landing-page", label: "Landing Page" },
+  { value: "business-website", label: "Business Website" },
+  { value: "site-care", label: "Site Care" },
+  { value: "local-tech-support", label: "Local Technology Support" },
+  { value: "custom-project", label: "Custom Project" },
   { value: "not-sure", label: "Not sure yet" },
 ];
 
-const projectTypeValues = PROJECT_TYPES.map((o) => o.value) as [
+const interestValues = INTEREST_OPTIONS.map((o) => o.value) as [
   string,
   ...string[],
 ];
-const budgetValues = BUDGET_RANGES.map((o) => o.value) as [string, ...string[]];
 
-export const contactSchema = z.object({
-  name: z
+/**
+ * Reject C0/C1 control characters. Single-line fields forbid all of them;
+ * the message field additionally allows tab (9) and newline (10). This blocks
+ * header/log injection and terminal-escape tricks without restricting
+ * legitimate Unicode text. Implemented as a code-point scan so no raw control
+ * characters ever appear in this source file.
+ */
+function hasControlChar(value: string, allowTabNewline: boolean): boolean {
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i);
+    if (allowTabNewline && (code === 9 || code === 10)) continue;
+    if (code <= 0x1f || (code >= 0x7f && code <= 0x9f)) return true;
+  }
+  return false;
+}
+
+const noControlChars = (v: string) => !hasControlChar(v, false);
+const noControlCharsMultiline = (v: string) => !hasControlChar(v, true);
+/** Require at least one Unicode letter — catches "  ", "--", "123" as names. */
+const hasLetter = (v: string) => /\p{L}/u.test(v);
+
+/** A required human name: trimmed, 2–50 chars, no control chars, has a letter. */
+function nameField(label: string) {
+  return z
     .string()
     .trim()
-    .min(2, "Please enter your name.")
-    .max(100, "That name is too long."),
-  email: z
-    .string()
-    .trim()
-    .toLowerCase()
-    .min(1, "Please enter your email.")
-    .max(254, "That email is too long.")
-    .email("Please enter a valid email address."),
-  organization: z
-    .string()
-    .trim()
-    .max(120, "That is too long.")
-    .optional()
-    .or(z.literal("")),
-  projectType: z.enum(projectTypeValues, {
-    message: "Please choose a project type.",
-  }),
-  budget: z.enum(budgetValues, {
-    message: "Please choose a budget range.",
-  }),
-  message: z
-    .string()
-    .trim()
-    .min(10, "Please add a little more detail (at least 10 characters).")
-    .max(3000, "Please keep your message under 3000 characters."),
-  /**
-   * Honeypot. Real users never see or fill this; bots often do.
-   * Must be empty to pass validation.
-   */
-  company_website: z
-    .string()
-    .max(0, "Unexpected value.")
-    .optional()
-    .or(z.literal("")),
-});
+    .min(2, `Please enter your ${label}.`)
+    .max(50, `That ${label} is too long.`)
+    .refine(noControlChars, `That ${label} contains invalid characters.`)
+    .refine(hasLetter, `Please enter a valid ${label}.`);
+}
+
+export const contactSchema = z
+  .object({
+    firstName: nameField("first name"),
+    lastName: nameField("last name"),
+    email: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .min(1, "Please enter your email.")
+      .max(254, "That email is too long.")
+      .email("Please enter a valid email address."),
+    organization: z
+      .string()
+      .trim()
+      .max(100, "That is too long.")
+      .refine(noControlChars, "That contains invalid characters.")
+      .optional()
+      .or(z.literal("")),
+    interest: z.enum(interestValues, {
+      message: "Please choose what you're interested in.",
+    }),
+    message: z
+      .string()
+      .trim()
+      .min(20, "Please add a little more detail (at least 20 characters).")
+      .max(2000, "Please keep your message under 2000 characters.")
+      .refine(
+        noControlCharsMultiline,
+        "Your message contains invalid characters.",
+      ),
+    /**
+     * Honeypot. Real users never see or fill this; bots often do.
+     * Must be empty to pass validation.
+     */
+    company_website: z
+      .string()
+      .max(0, "Unexpected value.")
+      .optional()
+      .or(z.literal("")),
+  })
+  .strict();
 
 export type ContactInput = z.infer<typeof contactSchema>;
 
 export const contactDefaults: ContactInput = {
-  name: "",
+  firstName: "",
+  lastName: "",
   email: "",
   organization: "",
-  projectType: "" as ContactInput["projectType"],
-  budget: "" as ContactInput["budget"],
+  interest: "" as ContactInput["interest"],
   message: "",
   company_website: "",
 };

@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
+import { randomUUID } from "node:crypto";
 import { contactSchema } from "@/lib/validation";
+import { isAllowedOrigin } from "@/lib/origin";
+import { getClientIp } from "@/lib/client-ip";
+import { checkRateLimit } from "@/lib/rate-limit";
+import { verifyTurnstile } from "@/lib/turnstile";
 import {
   sendOwnerNotification,
   sendClientConfirmation,
@@ -13,166 +18,148 @@ export const dynamic = "force-dynamic";
 /**
  * Contact API — the server-side trust boundary for the contact form.
  *
- * Pipeline: same-origin (CSRF) → content-type → size cap → in-memory rate
- * limit → Zod parse → honeypot → email delivery (Resend) + Slack. Email/Slack
- * are best-effort; if the owner email fails, a Slack alert is raised so the
- * lead is not lost. Turnstile is intentionally not wired yet (see SECURITY.md).
+ * Pipeline (providers fire ONLY after every control passes):
+ *   1. origin / CSRF        → 403
+ *   2. content-type         → 415
+ *   3. declared body size   → 413
+ *   4. actual body size     → 413
+ *   5. JSON parse           → 400
+ *   6. honeypot             → 200 (silent, no provider)
+ *   7. rate limit           → 429 (+ Retry-After)
+ *   8. Turnstile (gated)    → 403 fail-closed
+ *   9. Zod (strict)         → 400
+ *  10. deliver: Resend email (+ gated confirmation) + Slack
  *
- * Any method other than POST is rejected by the framework with 405.
+ * Errors returned to the client are always generic. Operational failures are
+ * logged with a request id and a short code only — never body, email, message,
+ * token, or secrets.
  */
 
 const MAX_BODY_BYTES = 10_000;
 
-// Best-effort per-IP throttle. In-memory, so on serverless it only throttles
-// within a single warm instance — a first line of defense, not real abuse
-// protection (persistent rate limiting is a documented future add).
-const RATE_LIMIT_MAX = 5;
-const RATE_LIMIT_WINDOW_MS = 60_000;
-const RATE_LIMIT_MAX_ENTRIES = 10_000;
-
-type RateRecord = { count: number; resetTime: number };
-const rateLimitMap = new Map<string, RateRecord>();
-
-function pruneRateLimitMap(now: number) {
-  if (rateLimitMap.size < RATE_LIMIT_MAX_ENTRIES) return;
-  for (const [key, record] of rateLimitMap) {
-    if (now > record.resetTime) rateLimitMap.delete(key);
-  }
+function reply(
+  body: unknown,
+  status: number,
+  extraHeaders?: Record<string, string>,
+): NextResponse {
+  return NextResponse.json(body as object, {
+    status,
+    headers: { "Cache-Control": "no-store", ...extraHeaders },
+  });
 }
 
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  pruneRateLimitMap(now);
-  const record = rateLimitMap.get(ip);
-  if (!record || now > record.resetTime) {
-    rateLimitMap.set(ip, { count: 1, resetTime: now + RATE_LIMIT_WINDOW_MS });
-    return false;
-  }
-  if (record.count >= RATE_LIMIT_MAX) return true;
-  record.count++;
-  return false;
+function methodNotAllowed(): NextResponse {
+  return reply({ ok: false }, 405, { Allow: "POST" });
 }
 
-function getClientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-    const first = forwarded.split(",")[0]?.trim();
-    if (first) return first;
-  }
-  return request.headers.get("x-real-ip")?.trim() || "unknown";
-}
-
-/** Reject submissions that do not originate from this site. */
-function isSameOrigin(request: Request): boolean {
-  const host = request.headers.get("host");
-  if (!host) return false;
-  const candidate =
-    request.headers.get("origin") || request.headers.get("referer");
-  if (!candidate) return false;
-  try {
-    return new URL(candidate).host === host;
-  } catch {
-    return false;
-  }
-}
+export const GET = methodNotAllowed;
+export const PUT = methodNotAllowed;
+export const PATCH = methodNotAllowed;
+export const DELETE = methodNotAllowed;
 
 export async function POST(request: Request): Promise<NextResponse> {
+  const requestId = randomUUID();
   try {
-    // Same-origin check — reject cross-site form posts.
-    if (!isSameOrigin(request)) {
-      return NextResponse.json({ ok: false }, { status: 403 });
+    // 1. Origin / CSRF — reject cross-site posts.
+    if (!isAllowedOrigin(request)) {
+      return reply({ ok: false }, 403);
     }
 
-    // Only accept JSON payloads.
+    // 2. Only accept JSON.
     const contentType = request.headers.get("content-type") ?? "";
     if (!contentType.toLowerCase().includes("application/json")) {
-      return NextResponse.json({ ok: false }, { status: 415 });
+      return reply({ ok: false }, 415);
     }
 
-    // Reject obviously oversized payloads before reading the body.
+    // 3. Reject obviously oversized payloads before reading the body.
     const declaredLength = Number(request.headers.get("content-length"));
     if (Number.isFinite(declaredLength) && declaredLength > MAX_BODY_BYTES) {
-      return NextResponse.json({ ok: false }, { status: 413 });
+      return reply({ ok: false }, 413);
     }
 
-    const ip = getClientIp(request);
-    if (isRateLimited(ip)) {
-      return NextResponse.json(
-        { ok: false, error: "Too many requests. Please try again shortly." },
-        { status: 429 },
-      );
-    }
-
-    // Enforce the size cap even if content-length was omitted or lied about.
+    // 4. Enforce the cap even if content-length was omitted or lied about.
     const raw = await request.text();
     if (raw.length > MAX_BODY_BYTES) {
-      return NextResponse.json({ ok: false }, { status: 413 });
+      return reply({ ok: false }, 413);
     }
 
+    // 5. Safe JSON parse; reject arrays / primitives (must be a plain object).
     let payload: unknown;
     try {
       payload = JSON.parse(raw);
     } catch {
-      return NextResponse.json({ ok: false }, { status: 400 });
+      return reply({ ok: false }, 400);
+    }
+    if (typeof payload !== "object" || payload === null || Array.isArray(payload)) {
+      return reply({ ok: false }, 400);
     }
 
-    // Server-side validation is the real trust boundary (never trust the client).
-    const parsed = contactSchema.safeParse(payload);
-    if (!parsed.success) {
-      // Generic, public-safe error only. No field detail, stack, or provider info.
-      return NextResponse.json(
-        { ok: false, error: "Invalid submission." },
-        { status: 400 },
+    const { turnstileToken, ...fields } = payload as Record<string, unknown>;
+
+    // 6. Honeypot → accept silently, do nothing (no rate-limit spend, no provider).
+    if (fields.company_website) {
+      return reply({ ok: true }, 200);
+    }
+
+    // 7. Rate limit on the trusted client IP.
+    const ip = getClientIp(request) ?? "unknown";
+    const limit = await checkRateLimit(ip);
+    if (!limit.ok) {
+      return reply(
+        { ok: false, error: "Too many attempts. Please wait a few minutes and try again." },
+        429,
+        limit.retryAfterSeconds
+          ? { "Retry-After": String(limit.retryAfterSeconds) }
+          : undefined,
       );
+    }
+
+    // 8. Turnstile — gated; fails closed when a secret is configured.
+    const turnstile = await verifyTurnstile(turnstileToken, ip);
+    if (!turnstile.ok) {
+      return reply(
+        { ok: false, error: "Verification failed. Please try again." },
+        403,
+      );
+    }
+
+    // 9. Server-side validation — the real trust boundary. Generic error only.
+    const parsed = contactSchema.safeParse(fields);
+    if (!parsed.success) {
+      return reply({ ok: false, error: "Invalid submission." }, 400);
     }
 
     const data = parsed.data;
 
-    // Honeypot tripped → accept silently and do nothing.
-    if (data.company_website) {
-      return NextResponse.json({ ok: true });
-    }
-
+    // 10. Delivery.
     const hasResend = !!process.env.RESEND_API_KEY;
     const hasSlack = !!process.env.SLACK_WEBHOOK_URL;
 
-    // No delivery channel configured → tell the visitor to email directly
-    // rather than silently accepting a lead that goes nowhere.
     if (!hasResend && !hasSlack) {
-      console.warn(
-        "Contact form: no delivery channel configured (RESEND_API_KEY / SLACK_WEBHOOK_URL)",
-      );
-      return NextResponse.json(
-        { ok: false, error: "Contact form is not enabled yet." },
-        { status: 503 },
-      );
+      console.warn(`[contact ${requestId}] no delivery channel configured`);
+      return reply({ ok: false, error: "Contact form is not enabled yet." }, 503);
     }
 
-    // Slack-only setup (e.g. before a verified email domain exists): capture
-    // the lead via Slack and report success.
+    // Slack-only setup (e.g. before a verified email domain exists).
     if (!hasResend) {
       await sendSlackContactNotification("new_inquiry", data);
-      return NextResponse.json({ ok: true });
+      return reply({ ok: true }, 200);
     }
 
     let ownerFailed = false;
     let ownerErrorReason: string | undefined;
     try {
       await sendOwnerNotification(data);
-      console.log("Email [ownerNotification] sent");
     } catch (err) {
       ownerFailed = true;
       ownerErrorReason =
-        err instanceof Error ? err.message : String(err ?? "unknown error");
-      console.error("Email [ownerNotification] failed:", err);
+        err instanceof Error ? err.message : "unknown error";
+      console.error(`[contact ${requestId}] owner_email_failed`);
     }
 
-    // Client confirmation + Slack are best-effort and run in parallel.
     const clientTask: Promise<unknown> = canSendToArbitraryRecipients()
-      ? sendClientConfirmation(data).then(
-          () => console.log("Email [clientConfirmation] sent"),
-          (err: unknown) =>
-            console.error("Email [clientConfirmation] failed:", err),
+      ? sendClientConfirmation(data).catch(() =>
+          console.error(`[contact ${requestId}] client_confirmation_failed`),
         )
       : Promise.resolve();
 
@@ -185,18 +172,19 @@ export async function POST(request: Request): Promise<NextResponse> {
     await Promise.allSettled([clientTask, slackTask]);
 
     if (ownerFailed) {
-      return NextResponse.json(
+      return reply(
         {
           ok: false,
           error: "We couldn't deliver your message. Please try again shortly.",
         },
-        { status: 502 },
+        502,
       );
     }
 
-    return NextResponse.json({ ok: true });
-  } catch (error) {
-    console.error("Contact submission error:", error);
-    return NextResponse.json({ ok: false }, { status: 500 });
+    return reply({ ok: true }, 200);
+  } catch {
+    // No raw error object logged — code + id only.
+    console.error(`[contact ${requestId}] unexpected_error`);
+    return reply({ ok: false }, 500);
   }
 }

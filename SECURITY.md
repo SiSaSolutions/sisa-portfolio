@@ -15,10 +15,11 @@ database, and no user accounts. The meaningful attack surface is:
 
 1. **The contact form** (public, untrusted input) — the highest-risk feature.
    It POSTs to `/api/contact`, which is the server-side trust boundary and
-   delivers via Resend and/or Slack. It is guarded by same-origin/CSRF,
-   content-type and size checks, an in-memory rate limit, a server-checked
-   honeypot, and Zod validation. Bot protection (Turnstile) and persistent rate
-   limiting remain deferred (see "Known limitations").
+   delivers via Resend and/or Slack. It is guarded by origin/CSRF + fetch-metadata
+   checks, content-type and size limits, a distributed rate limit (Upstash Redis,
+   with an in-memory fallback), a server-checked honeypot, gated Cloudflare
+   Turnstile verification, and strict Zod validation (unknown fields and control
+   characters rejected). Providers are only called after every control passes.
 2. **Third-party integrations** (Resend email, Slack webhook) — best-effort and
    configured via environment variables; failures are logged, never exposed.
 3. **Client-side content injection (XSS)** — mitigated by never rendering
@@ -32,9 +33,9 @@ Out of scope (by design): payment processing, file uploads, user authentication.
 - **Currently:** none. No analytics, cookies, fingerprinting, session replay,
   or trackers are shipped.
 - **Through the contact form**, only what is needed to respond to an inquiry:
-  name, email, business/organization (optional), project type, budget range, and
-  message. This is delivered to the business inbox and/or Slack and is not stored
-  by the site.
+  first and last name, email, business/organization (optional), area of interest,
+  and message. This is delivered to the business inbox and/or Slack and is not
+  stored by the site.
 
 ## Data the site does NOT collect
 
@@ -47,20 +48,26 @@ analytics or third-party trackers are included by default.
 Implemented in [`app/api/contact/route.ts`](./app/api/contact/route.ts),
 [`lib/email.ts`](./lib/email.ts), and [`lib/slack.ts`](./lib/slack.ts):
 
-- [x] Server-side validation with Zod (client validation is not sufficient).
+- [x] Server-side validation with Zod, `.strict()` (unknown fields rejected).
       The schema is shared in [`lib/validation.ts`](./lib/validation.ts).
-- [x] Length limits and normalized/validated email addresses (in the schema).
+- [x] Length limits, normalized/validated email, and control-character rejection
+      on all text fields; area of interest constrained to a server-side enum.
 - [x] Honeypot field checked server-side (tripped → silently accepted, no-op).
-- [x] Same-origin / allowed-origin checks on submissions.
-- [x] Reject unexpected HTTP methods and content types; enforce a payload size
-      limit.
-- [x] Generic public error messages; minimal, sanitized server-side logging
-      (no full submissions or secrets logged).
+- [x] Origin/CSRF allowlist plus `Sec-Fetch-Site` rejection of cross-site posts.
+- [x] Reject unexpected HTTP methods (405) and content types (415); enforce a
+      payload size limit (declared + actual).
+- [x] Cloudflare Turnstile, verified **server-side**, gated on `TURNSTILE_SECRET_KEY`
+      and failing closed when configured ([`lib/turnstile.ts`](./lib/turnstile.ts)).
+- [x] Distributed rate limiting (Upstash Redis sliding window; in-memory
+      fallback) keyed on the trusted client IP, returning `429` + `Retry-After`
+      ([`lib/rate-limit.ts`](./lib/rate-limit.ts)).
+- [x] Generic public error messages; sanitized logging with a request id only
+      (no submission content, tokens, or secrets). `Cache-Control: no-store` on
+      all contact responses.
 - [x] No `dangerouslySetInnerHTML`; user content HTML-escaped in email bodies and
-      Slack mrkdwn, and email header values stripped of CR/LF.
-- [x] No file uploads.
-- [ ] Cloudflare Turnstile (or equivalent), verified **server-side** — deferred.
-- [ ] Persistent, serverless-safe rate limiting by IP (currently in-memory only).
+      Slack mrkdwn (including the fallback text), and email header values stripped
+      of CR/LF with a fully server-controlled subject.
+- [x] No file uploads or multipart payloads.
 
 ## Environment variable policy
 
@@ -106,14 +113,16 @@ disallowed. All project visuals are local assets.
 
 ## Third-party services
 
-None are active. When the contact form is enabled, the following are planned,
-each chosen for a specific need and least-privilege access:
+The contact form integrates the following, each chosen for a specific need and
+least-privilege access. All are optional and configured via environment
+variables; the form degrades gracefully when one is absent.
 
 | Service               | Why                          | Notes                       |
 | --------------------- | ---------------------------- | --------------------------- |
-| Email provider (e.g. Resend) | Deliver contact messages | Server-only API key         |
-| Cloudflare Turnstile  | Bot protection               | Verified server-side        |
-| Upstash Redis (or similar) | Persistent rate limiting | Serverless-safe             |
+| Resend                | Deliver contact messages     | Server-only API key         |
+| Slack (webhook)       | Lead + delivery-failure alert| Server-only webhook URL     |
+| Cloudflare Turnstile  | Bot protection               | Verified server-side; gated |
+| Upstash Redis         | Distributed rate limiting    | Serverless-safe; in-memory fallback |
 
 Any future CSP exception for a third-party service will be documented with the
 service, the exact origin added, why it is necessary, and whether a safer
@@ -127,8 +136,9 @@ integration exists.
 
 ### Known dependency note
 
-`npm audit` reports one **moderate**, transitive `postcss` advisory
-(GHSA-qx2v-qp2m-jg93) pulled in by Next.js. The only offered "fix" downgrades
+`npm audit` reports a **moderate**, transitive `postcss` advisory
+(GHSA-qx2v-qp2m-jg93) pulled in by Next.js — counted twice (the `postcss`
+package and Next's dependency on it). The only offered "fix" downgrades
 Next.js to a v9 release (a major, breaking regression), so it is not applied.
 The advisory concerns XSS via CSS stringify output, which this project does not
 do with untrusted input, so it is not exploitable here. It will clear when
@@ -142,8 +152,10 @@ promptly.
 
 ## Known limitations / deferred controls
 
-- Contact form delivery (Resend + Slack) is wired. Turnstile bot protection and
-  persistent (non-in-memory) rate limiting remain deferred.
+- Contact form delivery (Resend + Slack), gated Turnstile, and distributed rate
+  limiting are wired. Turnstile and Upstash activate once their keys are set in
+  the environment; until then the form runs with honeypot + origin + in-memory
+  rate limiting.
 - Nonce-based CSP (removing `'unsafe-inline'`) is deferred.
 - No automated dependency/CI security scanning is configured yet.
 - No independent security assessment has been performed.

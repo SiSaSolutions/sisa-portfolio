@@ -1,9 +1,5 @@
 import { Resend } from "resend";
-import {
-  BUDGET_RANGES,
-  PROJECT_TYPES,
-  type ContactInput,
-} from "@/lib/validation";
+import { INTEREST_OPTIONS, type ContactInput } from "@/lib/validation";
 
 /**
  * Transactional email for the contact form (Resend).
@@ -59,22 +55,22 @@ function labelFor(
 }
 
 function ownerHtml(data: ContactInput): string {
+  const fullName = `${data.firstName} ${data.lastName}`;
   const rows: [string, string][] = [
-    ["Name", data.name],
+    ["Name", fullName],
     ["Email", data.email],
     ["Business", data.organization?.trim() || "—"],
-    ["Project type", labelFor(PROJECT_TYPES, data.projectType)],
-    ["Budget", labelFor(BUDGET_RANGES, data.budget)],
+    ["Interest", labelFor(INTEREST_OPTIONS, data.interest)],
   ];
 
   const rowsHtml = rows
     .map(
       ([label, value]) =>
         `<tr>
-          <td style="padding:6px 16px 6px 0;color:#6b675f;font-size:13px;white-space:nowrap;vertical-align:top;">${escapeHtml(
+          <td style="padding:6px 16px 6px 0;color:#5d6575;font-size:13px;white-space:nowrap;vertical-align:top;">${escapeHtml(
             label,
           )}</td>
-          <td style="padding:6px 0;color:#1a1a1f;font-size:14px;">${escapeHtml(
+          <td style="padding:6px 0;color:#141d2b;font-size:14px;">${escapeHtml(
             value,
           )}</td>
         </tr>`,
@@ -83,30 +79,30 @@ function ownerHtml(data: ContactInput): string {
 
   const messageHtml = escapeHtml(data.message).replace(/\n/g, "<br />");
 
-  return `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#f5f2ec;padding:24px;">
-    <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e4dfd3;border-radius:16px;padding:28px;">
-      <p style="margin:0 0 4px;color:#3b47c4;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;">New project inquiry</p>
-      <h1 style="margin:0 0 20px;color:#1a1a1f;font-size:20px;">${escapeHtml(
-        data.name,
+  return `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#f4f2ec;padding:24px;">
+    <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e1ddd1;border-radius:16px;padding:28px;">
+      <p style="margin:0 0 4px;color:#8f4e2a;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;">New project inquiry</p>
+      <h1 style="margin:0 0 20px;color:#141d2b;font-size:20px;">${escapeHtml(
+        fullName,
       )} got in touch</h1>
       <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">${rowsHtml}</table>
-      <p style="margin:0 0 6px;color:#6b675f;font-size:13px;font-weight:600;">Message</p>
-      <p style="margin:0;color:#1a1a1f;font-size:14px;line-height:1.6;">${messageHtml}</p>
+      <p style="margin:0 0 6px;color:#5d6575;font-size:13px;font-weight:600;">Message</p>
+      <p style="margin:0;color:#141d2b;font-size:14px;line-height:1.6;">${messageHtml}</p>
     </div>
   </div>`;
 }
 
 function clientHtml(data: ContactInput): string {
-  const firstName = data.name.trim().split(/\s+/)[0] || "there";
-  return `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#f5f2ec;padding:24px;">
-    <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e4dfd3;border-radius:16px;padding:28px;">
-      <h1 style="margin:0 0 12px;color:#1a1a1f;font-size:20px;">Thanks, ${escapeHtml(
+  const firstName = data.firstName.trim() || "there";
+  return `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#f4f2ec;padding:24px;">
+    <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e1ddd1;border-radius:16px;padding:28px;">
+      <h1 style="margin:0 0 12px;color:#141d2b;font-size:20px;">Thanks, ${escapeHtml(
         firstName,
       )}.</h1>
-      <p style="margin:0 0 12px;color:#57544e;font-size:15px;line-height:1.6;">
+      <p style="margin:0 0 12px;color:#4c5566;font-size:15px;line-height:1.6;">
         I received your message and will reply personally, usually within a day or two.
       </p>
-      <p style="margin:0;color:#57544e;font-size:15px;line-height:1.6;">
+      <p style="margin:0;color:#4c5566;font-size:15px;line-height:1.6;">
         — SiSa
       </p>
     </div>
@@ -124,7 +120,9 @@ export async function sendOwnerNotification(data: ContactInput): Promise<void> {
     from: sanitizeHeaderValue(from),
     to: sanitizeHeaderValue(to),
     replyTo: sanitizeHeaderValue(data.email),
-    subject: sanitizeHeaderValue(`New project inquiry — ${data.name}`),
+    subject: sanitizeHeaderValue(
+      `New project inquiry — ${data.firstName} ${data.lastName}`,
+    ),
     html: ownerHtml(data),
   });
   if (result.error) throw new Error(result.error.message);

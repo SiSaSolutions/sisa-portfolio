@@ -1,8 +1,4 @@
-import {
-  BUDGET_RANGES,
-  PROJECT_TYPES,
-  type ContactInput,
-} from "@/lib/validation";
+import { INTEREST_OPTIONS, type ContactInput } from "@/lib/validation";
 
 /**
  * Best-effort Slack notification for contact submissions. Never throws — Slack
@@ -39,8 +35,8 @@ function buildPayload(
   reason?: string,
 ): { text: string; blocks: SlackBlock[] } {
   const isFailure = kind === "owner_email_failed";
-  const projectType = labelFor(PROJECT_TYPES, data.projectType);
-  const budget = labelFor(BUDGET_RANGES, data.budget);
+  const fullName = `${data.firstName} ${data.lastName}`;
+  const interest = labelFor(INTEREST_OPTIONS, data.interest);
 
   const blocks: SlackBlock[] = [
     {
@@ -49,21 +45,20 @@ function buildPayload(
         type: "mrkdwn",
         text: isFailure
           ? `:rotating_light: *Owner email FAILED — follow up manually*\nThe visitor below may have seen an error. Reach out directly.`
-          : `:wave: *New project inquiry from ${escapeSlack(data.name)}*`,
+          : `:wave: *New project inquiry from ${escapeSlack(fullName)}*`,
       },
     },
     { type: "divider" },
     {
       type: "section",
       fields: [
-        { type: "mrkdwn", text: `*Name:*\n${escapeSlack(data.name)}` },
+        { type: "mrkdwn", text: `*Name:*\n${escapeSlack(fullName)}` },
         { type: "mrkdwn", text: `*Email:*\n${escapeSlack(data.email)}` },
         {
           type: "mrkdwn",
           text: `*Business:*\n${escapeSlack(data.organization?.trim() || "—")}`,
         },
-        { type: "mrkdwn", text: `*Project type:*\n${escapeSlack(projectType)}` },
-        { type: "mrkdwn", text: `*Budget:*\n${escapeSlack(budget)}` },
+        { type: "mrkdwn", text: `*Interest:*\n${escapeSlack(interest)}` },
       ],
     },
     {
@@ -88,8 +83,8 @@ function buildPayload(
   });
 
   const fallback = isFailure
-    ? `Owner email failed — ${data.name} (${data.email})`
-    : `New project inquiry from ${data.name} (${data.email})`;
+    ? `Owner email failed — ${escapeSlack(fullName)} (${escapeSlack(data.email)})`
+    : `New project inquiry from ${escapeSlack(fullName)} (${escapeSlack(data.email)})`;
 
   return { text: fallback, blocks };
 }
