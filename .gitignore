@@ -46,3 +46,11 @@ next-env.d.ts
 .idea
 *.swp
 .DS_Store
+
+# local agent tooling (not part of the product)
+/.agents/
+/.claude/
+skills-lock.json
+
+# generated screenshots — keep shoot.mjs + README, ignore the images
+/.screenshots/*.png
