@@ -37,7 +37,7 @@ Incremental build plan. Checked items are complete.
 - [x] Engineering Expertise
 - [x] About (no employer name)
 - [x] Process (4 steps)
-- [x] Contact (fields, honeypot, states, privacy notice) — inert (mailto handoff)
+- [x] Contact (fields, honeypot, states, privacy notice) — live delivery (Resend + Slack)
 - [x] Guarded/disabled `app/api/contact` route stub
 - [x] Footer
 - [x] SEO metadata, OG image placeholder, sitemap/robots
@@ -58,9 +58,9 @@ Incremental build plan. Checked items are complete.
 
 ## Deferred (documented in SECURITY.md)
 
-- [ ] Contact form live email delivery (Resend or equivalent)
+- [x] Contact form live email delivery (Resend + Slack, via /api/contact)
 - [ ] Cloudflare Turnstile verification (server-side)
 - [ ] Persistent, serverless-safe rate limiting
 - [ ] Nonce-based CSP (remove `'unsafe-inline'`)
-- [ ] Replace placeholder project visuals with real screenshots
+- [x] Replace placeholder project visuals with real screenshots
 - [ ] Dedicated Technology Services page

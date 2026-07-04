@@ -1,5 +1,3 @@
-import type { LucideIcon } from "lucide-react";
-
 /** A curated case study shown in Selected Work. */
 export interface Project {
   /** Stable slug used for the (future) case-study route: /work/[slug] */
@@ -38,16 +36,8 @@ export interface Project {
 export interface Service {
   title: string;
   description: string;
-  icon: LucideIcon;
-  /** Short, concrete deliverables. */
+  /** Short, concrete deliverables rendered as a muted "·"-separated line. */
   points: string[];
-}
-
-/** A grouped set of engineering capabilities. */
-export interface EngineeringArea {
-  title: string;
-  icon: LucideIcon;
-  items: string[];
 }
 
 /** A single step in the client process. */
@@ -61,4 +51,33 @@ export interface ProcessStep {
 export interface SelectOption {
   value: string;
   label: string;
+}
+
+/** A pricing package / engagement tier shown in the Packages section. */
+export interface Package {
+  name: string;
+  /** Anchor price label, e.g. "from $600". */
+  priceLabel: string;
+  /** Optional cadence suffix, e.g. "/mo" or "one-time". */
+  cadence?: string;
+  /** One-line summary of who the tier is for. */
+  tagline: string;
+  /** Concrete deliverables included. */
+  features: string[];
+  /** Highlight this tier as the recommended/most-popular option. */
+  featured?: boolean;
+  /** Call-to-action label. Defaults to "Start a project". */
+  ctaLabel?: string;
+  /** Optional pricing clarification shown below the feature list. */
+  footnote?: string;
+}
+
+/** A client testimonial. Only real, attributable quotes should ship live. */
+export interface Testimonial {
+  quote: string;
+  name: string;
+  /** e.g. "Owner, Fork & Flower Designs". */
+  role: string;
+  /** Optional link to the related case study. */
+  projectSlug?: string;
 }

@@ -23,9 +23,11 @@ const csp = [
   `object-src 'none'`,
   `img-src 'self' data: blob:`,
   `font-src 'self'`,
-  `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"}`,
+  // Cloudflare Turnstile: widget script + its challenge iframe + verification.
+  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${isProd ? "" : " 'unsafe-eval'"}`,
   `style-src 'self' 'unsafe-inline'`,
-  `connect-src 'self'${isProd ? "" : " ws: http://localhost:*"}`,
+  `frame-src 'self' https://challenges.cloudflare.com`,
+  `connect-src 'self' https://challenges.cloudflare.com${isProd ? "" : " ws: http://localhost:*"}`,
   `manifest-src 'self'`,
   `media-src 'self'`,
   ...(isProd ? [`upgrade-insecure-requests`] : []),

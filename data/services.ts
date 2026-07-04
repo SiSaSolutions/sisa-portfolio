@@ -1,80 +1,51 @@
-import {
-  AppWindow,
-  Compass,
-  Gauge,
-  LayoutPanelTop,
-  Paintbrush,
-  Server,
-  Target,
-  Workflow,
-} from "lucide-react";
 import type { Service } from "@/types";
 
-/** Primary offerings — the core of the business. Web & digital first. */
+/** Capabilities section header copy. */
+export const capabilitiesHeading = {
+  eyebrow: "Capabilities",
+  title: "What I can help you build.",
+  description:
+    "From a new product idea to a better version of what already exists, I build digital experiences that are clear, useful, and ready to grow.",
+} as const;
+
+/** Primary offerings — four outcome-focused capability areas. */
 export const services: Service[] = [
   {
-    title: "Custom Website Design & Development",
+    title: "Digital Products & Web Applications",
     description:
-      "Websites designed and built from scratch to fit your business — not forced into a template.",
-    icon: LayoutPanelTop,
-    points: ["Bespoke design", "Hand-built front end", "Responsive by default"],
+      "Polished, reliable web applications and internal tools that support real user workflows.",
+    points: [
+      "Custom workflows",
+      "Dashboards",
+      "Forms",
+      "End-to-end ownership",
+    ],
   },
   {
-    title: "Modern Website Redesigns",
+    title: "Websites That Work for the Business",
     description:
-      "Rework an outdated site into something faster, clearer, and easier to maintain.",
-    icon: Paintbrush,
-    points: ["Structure & content review", "Visual refresh", "Faster load times"],
+      "High-quality marketing sites and digital experiences that feel credible, clear, and easy to use.",
+    points: ["Custom design", "Responsive build", "Clear content structure"],
   },
   {
-    title: "Business Landing Pages",
+    title: "Integrations, Forms & Product Workflows",
     description:
-      "Focused, high-clarity pages that explain an offer and make the next step obvious.",
-    icon: Target,
-    points: ["Single clear goal", "Concise messaging", "Built to convert"],
+      "The systems behind a product, connected — so leads, users, data, and teams move through the right workflows.",
+    points: ["APIs", "Email", "CRM", "Automations", "Third-party tools"],
   },
   {
-    title: "Web Applications & Internal Tools",
+    title: "Improvements After Launch",
     description:
-      "Interactive apps and internal tools that replace spreadsheets and manual busywork.",
-    icon: AppWindow,
-    points: ["Custom workflows", "Dashboards & forms", "Built to scale"],
-  },
-  {
-    title: "Performance, Accessibility & UX",
-    description:
-      "Measurable improvements to speed, accessibility, and the everyday feel of your site.",
-    icon: Gauge,
-    points: ["Core Web Vitals", "WCAG-minded fixes", "Cleaner interactions"],
-  },
-  {
-    title: "Hosting, Deployment & Support",
-    description:
-      "Reliable deployment and ongoing care so your site stays fast, current, and online.",
-    icon: Server,
-    points: ["Modern hosting", "Safe deploys", "Ongoing maintenance"],
-  },
-  {
-    title: "Integrations & Automation",
-    description:
-      "Connect forms, email notifications, analytics, CRM, and automation that save you time.",
-    icon: Workflow,
-    points: ["Forms & notifications", "Analytics & CRM", "Workflow automation"],
-  },
-  {
-    title: "Technical Consulting",
-    description:
-      "Straight answers on choosing, improving, and managing the digital tools you rely on.",
-    icon: Compass,
-    points: ["Tooling decisions", "Technical direction", "Plain-language advice"],
+      "An existing product made better — stronger UX, performance, accessibility, reliability, and maintainability.",
+    points: ["Refinements", "Fixes", "Optimization", "Production readiness"],
   },
 ];
 
 /** Secondary, future-ready service line. Intentionally de-emphasized. */
 export const techServices = {
-  title: "Technology Services",
+  title: "Technology support",
   description:
-    "Beyond the web, SiSa also offers hands-on hardware and personal tech support for local clients.",
+    "Hands-on help with personal devices, upgrades, troubleshooting, and setup for local clients.",
   items: [
     "Custom PC builds",
     "Hardware upgrades",

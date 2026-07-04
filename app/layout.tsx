@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter, Geist_Mono } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import { site } from "@/data/site";
 import { Nav } from "@/components/sections/Nav";
 import { Footer } from "@/components/sections/Footer";
@@ -17,12 +17,6 @@ const inter = Inter({
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -32,13 +26,12 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   keywords: [
-    "web developer",
+    "Senior Software Engineer",
+    "full-stack developer",
     "web development",
     "custom websites",
     "web applications",
-    "Next.js developer",
-    "React developer",
-    "business technology",
+    "digital experiences",
     "SiSa",
   ],
   authors: [{ name: site.legalName }],
@@ -67,8 +60,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0d",
-  colorScheme: "dark",
+  themeColor: "#0c1420",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -80,7 +73,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${fraunces.variable} ${inter.variable} ${geistMono.variable}`}
+      className={`${fraunces.variable} ${inter.variable}`}
     >
       <body className="min-h-dvh">
         <a

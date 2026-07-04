@@ -2,11 +2,13 @@
 
 export const site = {
   name: "SiSa",
+  ownerName: "Eddie",
+  professionalTitle: "Senior Software Engineer · Full-Stack Developer",
   /** Used in the <title> template and metadata. */
   legalName: "SiSa Solutions",
-  tagline: "Digital products, web development, and technology solutions.",
+  tagline: "Full-stack web products and digital experiences.",
   description:
-    "SiSa designs and builds custom websites, web applications, and business technology — combining senior engineering discipline with modern, editorial design.",
+    "SiSa is an independent practice led by Eddie, a Senior Software Engineer who builds full-stack websites, web applications, and polished digital experiences — from planning through launch and ongoing improvement.",
   /** Canonical production URL. Set NEXT_PUBLIC_SITE_URL in production. */
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   /** Public contact address used for direct email links. */
@@ -15,11 +17,11 @@ export const site = {
 } as const;
 
 export const nav: ReadonlyArray<{ label: string; href: string }> = [
-  { label: "Work", href: "#work" },
-  { label: "Services", href: "#services" },
-  { label: "Engineering", href: "#engineering" },
+  { label: "Home", href: "#top" },
   { label: "About", href: "#about" },
-  { label: "Process", href: "#process" },
+  { label: "Services", href: "#services" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "Work", href: "#work" },
   { label: "Contact", href: "#contact" },
 ];
 

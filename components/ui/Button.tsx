@@ -3,14 +3,18 @@ import { cn } from "@/lib/cn";
 type Variant = "primary" | "secondary" | "ghost";
 type Size = "sm" | "md" | "lg";
 
+/*
+ * `group/btn` lets icon children respond to button hover, e.g.
+ * `group-hover/btn:translate-x-0.5` for the arrow slide.
+ */
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60";
+  "group/btn inline-flex items-center justify-center gap-2 rounded-full font-medium transition-[color,background-color,border-color,transform,box-shadow] duration-300 ease-[var(--ease-out-soft)] hover:-translate-y-px active:translate-y-0 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-accent text-accent-ink hover:bg-accent-bright active:bg-accent-bright",
+    "bg-accent text-accent-ink [box-shadow:inset_0_1px_0_rgba(255,255,255,0.16)] hover:bg-accent-strong hover:[box-shadow:inset_0_1px_0_rgba(255,255,255,0.16),var(--shadow-accent)] active:bg-accent-strong",
   secondary:
-    "border border-line-strong bg-surface text-ink hover:border-accent/60 hover:bg-surface-2",
+    "border border-line-strong bg-surface text-ink hover:border-accent/50 hover:bg-elevated hover:shadow-card",
   ghost: "text-muted hover:text-ink hover:bg-surface",
 };
 

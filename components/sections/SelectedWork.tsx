@@ -10,23 +10,33 @@ import { cn } from "@/lib/cn";
 
 export function SelectedWork() {
   return (
-    <section id="work" className="scroll-mt-24 py-24 md:py-32">
-      <Container>
+    <section id="work" className="section-dark grain relative overflow-hidden py-28 md:py-40">
+      {/* Cinematic atmosphere: one slow light source + a soft top vignette */}
+      <div
+        aria-hidden
+        className="glow-ambient -top-64 left-1/2 h-[560px] w-[820px] -translate-x-1/2 opacity-50"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/25 to-transparent"
+      />
+
+      <Container className="relative">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <SectionHeading
             eyebrow="Selected work"
-            title="A closer look at recent client builds."
-            description="A small, deliberately curated set of projects — each designed, built, and shipped end to end."
+            title="Selected web products and client builds."
+            description="A curated set of projects — each scoped, designed, and shipped with product and engineering decisions front and center."
           />
           <Reveal
             delay={0.1}
-            className="hidden font-mono text-sm text-faint md:block"
+            className="hidden text-sm font-medium tabular-nums text-faint md:block"
           >
             {String(projects.length).padStart(2, "0")} projects
           </Reveal>
         </div>
 
-        <div className="mt-16 flex flex-col gap-20 md:gap-28">
+        <div className="mt-20 flex flex-col gap-24 md:gap-36">
           {projects.map((project, index) => {
             const flip = index % 2 === 1;
             return (
@@ -42,28 +52,35 @@ export function SelectedWork() {
                   </div>
 
                   <div className={cn("lg:col-span-5", flip && "lg:order-1")}>
-                    <div className="flex items-center gap-3">
-                      <span className="font-mono text-sm text-accent">
+                    {/* Case-study header rail: number / year / status */}
+                    <div className="flex items-center gap-4 border-b border-line pb-4">
+                      <span className="font-display text-2xl font-medium tabular-nums leading-none text-accent-text">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <span className="font-mono text-sm text-faint">
+                      <span aria-hidden className="h-4 w-px bg-line-strong" />
+                      <span className="text-sm tabular-nums tracking-wide text-faint">
                         {project.year}
                       </span>
-                      <Badge tone={project.status === "Live" ? "live" : "default"}>
+                      <Badge
+                        tone={project.status === "Live" ? "live" : "default"}
+                        className="ml-auto"
+                      >
                         {project.status}
                       </Badge>
                     </div>
 
-                    <h3 className="mt-4 font-display text-3xl font-medium text-ink md:text-4xl">
+                    <h3 className="mt-6 font-display text-4xl font-medium tracking-tight text-ink md:text-[2.75rem]">
                       {project.name}
                     </h3>
-                    <p className="mt-1 text-sm text-faint">{project.industry}</p>
+                    <p className="mt-2 text-xs font-medium uppercase tracking-wider text-bronze">
+                      {project.industry}
+                    </p>
 
                     <p className="mt-5 text-lg leading-relaxed text-muted text-pretty">
                       {project.summary}
                     </p>
 
-                    <ul className="mt-6 flex flex-wrap gap-2">
+                    <ul className="mt-7 flex flex-wrap gap-2">
                       {project.stack.map((tech) => (
                         <li key={tech}>
                           <Badge>{tech}</Badge>
@@ -71,15 +88,15 @@ export function SelectedWork() {
                       ))}
                     </ul>
 
-                    <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
                       <Link
                         href={`/work/${project.slug}`}
-                        className="group inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-accent"
+                        className="group inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-accent-text"
                       >
-                        View case study
+                        <span className="link-underline">View case study</span>
                         <ArrowUpRight
                           size={16}
-                          className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          className="transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         />
                       </Link>
                       {project.liveUrl ? (
@@ -87,10 +104,13 @@ export function SelectedWork() {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink"
+                          className="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink"
                         >
                           Visit live site
-                          <ArrowUpRight size={14} />
+                          <ArrowUpRight
+                            size={14}
+                            className="transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          />
                         </a>
                       ) : null}
                     </div>
