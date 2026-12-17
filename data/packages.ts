@@ -1,71 +1,45 @@
 import type { Package } from "@/types";
 
 /**
- * Pricing packages.
- *
- * "from" pricing keeps the offer flexible: it anchors a client's expectations
- * while leaving room to quote each project individually. Custom work
- * (integrations, portals, product builds) is deliberately not itemized here —
- * it's routed through the Custom Projects callout in the Packages section.
- *
- * Tip: only three tiers, and keep the middle one `featured` — it becomes the
- * default anchor most clients compare against.
+ * The two website offers. "from" pricing anchors expectations while each
+ * project is still quoted individually. What every site includes, ownership,
+ * Site Care and custom work live in data/services.ts, so features here are
+ * only what differs between the two.
  */
 export const packages: Package[] = [
   {
-    name: "Landing Page",
+    name: "One-Page Website",
+    interest: "landing-page",
     priceLabel: "from $600",
     cadence: "one-time",
     tagline:
-      "A focused one-page site built to help your business launch clearly and look credible.",
+      "For businesses that need a focused, professional presence on one well-organized page.",
     features: [
-      "Custom one-page design",
-      "Mobile-responsive build",
-      "Up to 5–6 content sections",
-      "Contact form that reaches your inbox",
-      "Foundational SEO and analytics setup",
-      "Launch and deployment",
+      "One custom-designed page",
+      "Up to six content sections",
+      "Straightforward to expand into more pages later",
     ],
-    footnote:
-      "Best for new businesses, campaigns, and focused service offerings.",
+    footnote: "Best for new businesses, campaigns and focused services.",
     ctaLabel: "Start a project",
   },
   {
     name: "Business Website",
+    interest: "business-website",
     priceLabel: "from $1,500",
     cadence: "one-time",
     tagline:
-      "A tailored multi-page website for businesses ready for a stronger online presence.",
+      "For businesses that need a more complete website, with room to explain what they offer.",
     features: [
-      "Everything in Landing Page",
-      "Up to 5 tailored pages",
-      "Custom design system",
-      "Clear content structure",
-      "Standard contact and lead-capture setup",
-      "Performance and accessibility pass",
-      "Launch, deployment, and handoff",
+      "Typically five to eight pages, depending on scope",
+      "Custom design and navigation",
+      "Organized services, galleries and business information",
+      "Inquiry form tailored to the details you need",
+      "Performance and accessibility checks",
     ],
     footnote:
-      "Best for established businesses that need more than a single-page presence.",
+      "Need more pages, multiple languages, or something custom like a web application? We’ll talk through what you need and agree on pricing before work begins.",
+    footnoteLink: { label: "Start a conversation", interest: "custom-project" },
     featured: true,
     ctaLabel: "Start a project",
-  },
-  {
-    name: "Site Care",
-    priceLabel: "from $75",
-    cadence: "/month",
-    tagline:
-      "Optional ongoing support for updates, maintenance, and peace of mind after launch.",
-    features: [
-      "Hosting and domain oversight",
-      "Monitoring and uptime checks",
-      "Maintenance and dependency review",
-      "Minor content updates",
-      "Priority email support",
-      "Monthly support window",
-    ],
-    footnote:
-      "New pages, features, and larger changes are scoped separately.",
-    ctaLabel: "Ask about Site Care",
   },
 ];
