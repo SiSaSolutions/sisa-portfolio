@@ -1,24 +1,20 @@
 import { Hero } from "@/components/sections/Hero";
 import { SelectedWork } from "@/components/sections/SelectedWork";
-import { Capabilities } from "@/components/sections/Capabilities";
-import { TechServices } from "@/components/sections/TechServices";
 import { About } from "@/components/sections/About";
-import { Testimonials } from "@/components/sections/Testimonials";
-import { Process } from "@/components/sections/Process";
 import { Packages } from "@/components/sections/Packages";
 import { Contact } from "@/components/sections/Contact";
 
+/**
+ * Midnight introduces Eddie and the first project; Ivory holds the work, the
+ * person and the services; Midnight closes with contact.
+ */
 export default function Home() {
   return (
     <>
       <Hero />
-      <About />
-      <Capabilities />
-      <Packages />
-      <TechServices />
       <SelectedWork />
-      <Testimonials />
-      <Process />
+      <About />
+      <Packages />
       <Contact />
     </>
   );

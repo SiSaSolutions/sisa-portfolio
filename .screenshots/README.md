@@ -18,7 +18,8 @@ Distinct targets are kept separate by design: each section, each breakpoint
 
 ```
 home-<breakpoint>.png            full homepage per breakpoint
-<section>-<breakpoint>.png       hero | about | services | pricing | work | process | contact
+<section>-<breakpoint>.png       hero | work | about | services | contact
+<route>-<breakpoint>.png         case-fork-and-flower | case-clark-spine | privacy
 home-reduced-motion.png          explicitly configured state
 ```
 

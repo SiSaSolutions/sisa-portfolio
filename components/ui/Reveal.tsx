@@ -1,149 +1,73 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import {
-  fadeIn,
-  fadeRise,
-  scaleIn,
-  staggerContainer,
-  viewportOnce,
-} from "@/lib/motion";
-import type { Variants } from "framer-motion";
 
-type RevealTag = "div" | "section" | "li" | "ol" | "ul" | "article" | "span";
-
-const variantMap = {
-  "fade-rise": fadeRise,
-  fade: fadeIn,
-  scale: scaleIn,
-} as const;
-
-type VariantName = keyof typeof variantMap;
+type RevealTag = "div" | "li" | "ol" | "ul" | "article" | "figure" | "section";
 
 interface RevealProps {
   children: ReactNode;
   className?: string;
-  /** Stagger helper: delay in seconds. */
-  delay?: number;
   as?: RevealTag;
-  variant?: VariantName;
-}
-
-function useRevealVariants(
-  name: VariantName,
-  delay: number,
-): Variants {
-  const base = variantMap[name];
-  if (delay === 0) return base;
-  const visible = base.visible as Record<string, unknown>;
-  const transition = visible.transition as Record<string, unknown>;
-  return {
-    ...base,
-    visible: { ...visible, transition: { ...transition, delay } },
-  };
+  /** Milliseconds to wait after entering view. */
+  delay?: number;
 }
 
 /**
- * Subtle reveal-on-scroll wrapper. Motion is intentionally small and is fully
- * disabled for visitors who prefer reduced motion.
+ * Restrained reveal-on-scroll, built as progressive enhancement.
+ *
+ * Content is fully visible in the server HTML, so it stays readable when
+ * JavaScript is slow, blocked or fails. After hydration, only elements that
+ * start below the fold are hidden, and they fade in as they enter view.
+ * Anything already on screen (including after a deep link) is left alone, and
+ * visitors who prefer reduced motion get no animation at all.
  */
 export function Reveal({
   children,
   className,
-  delay = 0,
   as = "div",
-  variant = "fade-rise",
+  delay = 0,
 }: RevealProps) {
-  const reduce = useReducedMotion();
-  const variants = useRevealVariants(variant, delay);
+  const ref = useRef<HTMLElement | null>(null);
+  const [state, setState] = useState<"static" | "pending" | "shown">("static");
 
-  if (reduce) {
-    const Tag = as;
-    return <Tag className={className}>{children}</Tag>;
-  }
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!("IntersectionObserver" in window)) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
 
-  const MotionTag = motion[as];
+    // Hiding an element that is still below the fold is never visible to the
+    // visitor, so this cannot flash. The setState is the effect's purpose:
+    // it opts this element into the reveal after measuring it.
+    setState("pending");
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setState("shown");
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const Tag = as as "div";
   return (
-    <MotionTag
+    <Tag
+      ref={ref as React.RefObject<HTMLDivElement>}
       className={className}
-      initial="hidden"
-      whileInView="visible"
-      viewport={viewportOnce}
-      variants={variants}
+      data-reveal={state}
+      style={
+        delay && state !== "static"
+          ? { transitionDelay: `${delay}ms` }
+          : undefined
+      }
     >
       {children}
-    </MotionTag>
-  );
-}
-
-interface RevealGroupProps {
-  children: ReactNode;
-  className?: string;
-  as?: RevealTag;
-  /** Seconds between each child's entrance. */
-  stagger?: number;
-  /** Delay in seconds before the first child starts. */
-  delay?: number;
-}
-
-/**
- * Stagger container: children rendered with <RevealItem> animate in sequence
- * when the group scrolls into view.
- */
-export function RevealGroup({
-  children,
-  className,
-  as = "div",
-  stagger = 0.08,
-  delay = 0,
-}: RevealGroupProps) {
-  const reduce = useReducedMotion();
-
-  if (reduce) {
-    const Tag = as;
-    return <Tag className={className}>{children}</Tag>;
-  }
-
-  const MotionTag = motion[as];
-  return (
-    <MotionTag
-      className={className}
-      initial="hidden"
-      whileInView="visible"
-      viewport={viewportOnce}
-      variants={staggerContainer(stagger, delay)}
-    >
-      {children}
-    </MotionTag>
-  );
-}
-
-interface RevealItemProps {
-  children: ReactNode;
-  className?: string;
-  as?: RevealTag;
-  variant?: VariantName;
-}
-
-/** Child of <RevealGroup>; inherits the group's staggered timeline. */
-export function RevealItem({
-  children,
-  className,
-  as = "div",
-  variant = "fade-rise",
-}: RevealItemProps) {
-  const reduce = useReducedMotion();
-
-  if (reduce) {
-    const Tag = as;
-    return <Tag className={className}>{children}</Tag>;
-  }
-
-  const MotionTag = motion[as];
-  return (
-    <MotionTag className={className} variants={variantMap[variant]}>
-      {children}
-    </MotionTag>
+    </Tag>
   );
 }

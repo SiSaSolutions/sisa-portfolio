@@ -51,6 +51,10 @@ describe("contactSchema", () => {
     expect(parse({ interest: "" }).success).toBe(false);
   });
 
+  it("rejects the retired local technology support option", () => {
+    expect(parse({ interest: "local-tech-support" }).success).toBe(false);
+  });
+
   it("accepts every configured interest value", () => {
     for (const opt of INTEREST_OPTIONS) {
       expect(parse({ interest: opt.value }).success).toBe(true);

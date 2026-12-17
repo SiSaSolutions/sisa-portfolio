@@ -1,23 +1,23 @@
 import type { Testimonial } from "@/types";
 
 /**
- * Client testimonials.
+ * Client testimonials — real, approved quotes only.
  *
- * This array is intentionally EMPTY. The Testimonials section renders nothing
- * while it is empty, so no placeholder or fabricated quotes ever ship live.
- *
- * To publish real testimonials, add entries in the shape shown in the commented
- * template below. Ask a happy client (e.g. Fork & Flower) for one or two
- * sentences on the outcome — "more booking calls," "finally looks professional,"
- * "easy to work with" — plus their name and role. As soon as one real entry is
- * added here, the section appears automatically.
+ * Ashley's quote is an excerpt of her "Share Your Experience" response in
+ * Tally, where she approved public use of her name, business name and
+ * testimonial, and showcasing the completed project. Keep her words exactly
+ * as written. Do not add her email address or any other contact detail here.
  */
 export const testimonials: Testimonial[] = [
-  // {
-  //   quote:
-  //     "Eddie rebuilt our site and it finally reflects the quality of our work — we're getting more inquiries and the whole process was painless.",
-  //   name: "Client Name",
-  //   role: "Owner, Fork & Flower Designs",
-  //   projectSlug: "fork-and-flower-designs",
-  // },
+  {
+    quote:
+      "He listens deeply, understands your vision, and translates it into something even better than you imagined.",
+    name: "Ashley",
+    business: "Fork & Flower",
+    projectSlug: "fork-and-flower-designs",
+  },
 ];
+
+export function getTestimonialFor(slug: string): Testimonial | undefined {
+  return testimonials.find((t) => t.projectSlug === slug);
+}

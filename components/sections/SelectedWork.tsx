@@ -1,125 +1,171 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ProjectVisual } from "@/components/sections/ProjectVisual";
+import { Shot } from "@/components/work/Shot";
+import { WorkFigure } from "@/components/work/WorkFigure";
 import { projects } from "@/data/projects";
-import { cn } from "@/lib/cn";
+import { getTestimonialFor } from "@/data/testimonials";
 
+/**
+ * Ivory Work section. Opens with the caption of the project whose screenshot
+ * crosses over from the Midnight hero, aligned to the same seven columns, then
+ * tells that project's story beside the client's own words. Clark Spine
+ * follows as work in development.
+ */
 export function SelectedWork() {
+  const [featured, ...rest] = projects;
+  const quote = getTestimonialFor(featured.slug);
+
   return (
-    <section id="work" className="section-dark grain relative overflow-hidden py-28 md:py-40">
-      {/* Cinematic atmosphere: one slow light source + a soft top vignette */}
-      <div
-        aria-hidden
-        className="glow-ambient -top-64 left-1/2 h-[560px] w-[820px] -translate-x-1/2 opacity-50"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/25 to-transparent"
-      />
-
-      <Container className="relative">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <SectionHeading
-            eyebrow="Selected work"
-            title="Selected web products and client builds."
-            description="A curated set of projects — each scoped, designed, and shipped with product and engineering decisions front and center."
-          />
-          <Reveal
-            delay={0.1}
-            className="hidden text-sm font-medium tabular-nums text-faint md:block"
-          >
-            {String(projects.length).padStart(2, "0")} projects
-          </Reveal>
+    <section
+      id="work"
+      data-surface="light"
+      aria-labelledby="work-title"
+      className="pt-10 pb-24 md:pb-32 lg:pt-32"
+    >
+      <Container>
+        {/* Caption row — continues the hero screenshot across the boundary */}
+        <div className="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-10">
+          <h2 id="work-title" className="eyebrow lg:col-span-5 lg:pt-5">
+            Selected work
+          </h2>
+          <div className="border-t border-line pt-5 lg:col-span-7">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+              <h3 className="display-3 text-ink">
+                <Link
+                  href={`/work/${featured.slug}`}
+                  className="decoration-link decoration-1 underline-offset-[0.2em] hover:underline focus-visible:underline"
+                >
+                  {featured.name}
+                </Link>
+              </h3>
+              {featured.liveUrl ? (
+                <a
+                  href={featured.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-link inline-flex items-center gap-1.5 text-sm font-medium"
+                >
+                  Visit the live site
+                  <ArrowUpRight size={15} aria-hidden />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              ) : null}
+            </div>
+            <p className="mt-2 text-sm text-muted">
+              {featured.industry} · {featured.status}
+            </p>
+          </div>
         </div>
 
-        <div className="mt-20 flex flex-col gap-24 md:gap-36">
-          {projects.map((project, index) => {
-            const flip = index % 2 === 1;
-            return (
-              <Reveal key={project.slug}>
-                <article className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-                  <div
-                    className={cn(
-                      "lg:col-span-7",
-                      flip && "lg:order-2 lg:col-start-6",
-                    )}
-                  >
-                    <ProjectVisual project={project} priority={index === 0} />
-                  </div>
+        {/* The story, beside the client's words */}
+        <div className="mt-14 grid grid-cols-1 gap-y-14 md:mt-20 lg:grid-cols-12 lg:gap-x-10">
+          <div className="lg:col-span-5">
+            <p className="eyebrow">The goal</p>
+            <p className="display-3 mt-4 text-ink">{featured.goal}</p>
 
-                  <div className={cn("lg:col-span-5", flip && "lg:order-1")}>
-                    {/* Case-study header rail: number / year / status */}
-                    <div className="flex items-center gap-4 border-b border-line pb-4">
-                      <span className="font-display text-2xl font-medium tabular-nums leading-none text-accent-text">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span aria-hidden className="h-4 w-px bg-line-strong" />
-                      <span className="text-sm tabular-nums tracking-wide text-faint">
-                        {project.year}
-                      </span>
-                      <Badge
-                        tone={project.status === "Live" ? "live" : "default"}
-                        className="ml-auto"
-                      >
-                        {project.status}
-                      </Badge>
-                    </div>
+            {quote ? (
+              <figure className="mt-12 border-l-2 border-link pl-6">
+                <blockquote>
+                  <p className="font-display text-2xl leading-snug text-ink text-pretty md:text-[1.75rem]">
+                    “{quote.quote}”
+                  </p>
+                </blockquote>
+                <figcaption className="mt-5 text-sm text-muted">
+                  <span className="font-semibold text-ink">{quote.name}</span>,{" "}
+                  {quote.business}
+                </figcaption>
+              </figure>
+            ) : null}
+          </div>
 
-                    <h3 className="mt-6 font-display text-4xl font-medium tracking-tight text-ink md:text-[2.75rem]">
-                      {project.name}
-                    </h3>
-                    <p className="mt-2 text-xs font-medium uppercase tracking-wider text-bronze">
-                      {project.industry}
-                    </p>
-
-                    <p className="mt-5 text-lg leading-relaxed text-muted text-pretty">
-                      {project.summary}
-                    </p>
-
-                    <ul className="mt-7 flex flex-wrap gap-2">
-                      {project.stack.map((tech) => (
-                        <li key={tech}>
-                          <Badge>{tech}</Badge>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
-                      <Link
-                        href={`/work/${project.slug}`}
-                        className="group inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-accent-text"
-                      >
-                        <span className="link-underline">View case study</span>
-                        <ArrowUpRight
-                          size={16}
-                          className="transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        />
-                      </Link>
-                      {project.liveUrl ? (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink"
-                        >
-                          Visit live site
-                          <ArrowUpRight
-                            size={14}
-                            className="transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                          />
-                        </a>
-                      ) : null}
-                    </div>
-                  </div>
-                </article>
+          <div className="lg:col-span-7">
+            {featured.images.feature ? (
+              <Reveal>
+                <WorkFigure
+                  figure={featured.images.feature}
+                  sizes="(min-width: 1280px) 700px, (min-width: 1024px) 56vw, 100vw"
+                />
               </Reveal>
-            );
-          })}
+            ) : null}
+
+            <ol className="mt-12 divide-y divide-line border-y border-line">
+              {featured.decisions.map((d, i) => (
+                <li key={d.title} className="grid grid-cols-[2rem_1fr] gap-x-3 py-7">
+                  <span
+                    aria-hidden
+                    className="font-display text-lg leading-7 text-link"
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h4 className="text-base font-semibold leading-7 text-ink">
+                      {d.title}
+                    </h4>
+                    <p className="body-copy mt-2">{d.decision}</p>
+                    <p className="mt-3 text-base leading-7 text-ink text-pretty">
+                      <span className="font-semibold">For her clients: </span>
+                      {d.customerNeed}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <Link
+              href={`/work/${featured.slug}`}
+              className="text-link mt-8 inline-flex min-h-11 items-center gap-2 text-base font-medium"
+            >
+              Read the Fork &amp; Flower case study
+              <ArrowRight size={17} aria-hidden />
+            </Link>
+          </div>
         </div>
+
+        {/* Work in development */}
+        {rest.map((project) => (
+          <article
+            key={project.slug}
+            aria-labelledby={`${project.slug}-title`}
+            className="mt-24 grid grid-cols-1 gap-y-10 border-t border-line pt-12 md:mt-32 lg:grid-cols-12 lg:gap-x-10"
+          >
+            <div className="lg:col-span-5">
+              <p className="eyebrow">{project.status}</p>
+              <h3
+                id={`${project.slug}-title`}
+                className="display-3 mt-4 text-ink"
+              >
+                {project.name}
+              </h3>
+              <p className="mt-2 text-sm text-muted">{project.industry}</p>
+              <p className="body-copy mt-6">{project.summary}</p>
+              <ul className="mt-8 flex flex-col gap-4">
+                {project.decisions.map((d) => (
+                  <li key={d.title} className="border-l border-line-strong pl-4">
+                    <p className="text-sm font-semibold text-ink">{d.title}</p>
+                    <p className="mt-1 text-sm leading-6 text-muted text-pretty">
+                      {d.customerNeed}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href={`/work/${project.slug}`}
+                className="text-link mt-8 inline-flex min-h-11 items-center gap-2 text-base font-medium"
+              >
+                See how {project.name} is coming together
+                <ArrowRight size={17} aria-hidden />
+              </Link>
+            </div>
+            <Reveal className="lg:col-span-7">
+              <Shot
+                image={project.images.hero}
+                sizes="(min-width: 1280px) 700px, (min-width: 1024px) 56vw, 100vw"
+              />
+            </Reveal>
+          </article>
+        ))}
       </Container>
     </section>
   );
