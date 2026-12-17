@@ -7,9 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run",
+    "test": "node scripts/context.mjs --check && vitest run",
     "screenshots": "node .screenshots/shoot.mjs",
-    "screenshots:prune": "node .screenshots/shoot.mjs --prune-only"
+    "screenshots:prune": "node .screenshots/shoot.mjs --prune-only",
+    "check:context": "node scripts/context.mjs --check",
+    "metrics": "node scripts/agent-metrics.mjs"
   },
   "dependencies": {
     "@upstash/ratelimit": "^2.0.8",
