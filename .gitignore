@@ -54,3 +54,7 @@ skills-lock.json
 
 # generated screenshots — keep shoot.mjs + README, ignore the images
 /.screenshots/*.png
+
+# imagery review captures — regenerate with scripts/review-work.mjs
+/docs/imagery-review/before/
+/docs/imagery-review/after/

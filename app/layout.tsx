@@ -26,12 +26,11 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   keywords: [
-    "Senior Software Engineer",
-    "full-stack developer",
-    "web development",
     "custom websites",
-    "web applications",
-    "digital experiences",
+    "web design",
+    "local business website",
+    "small business web developer",
+    "independent professionals",
     "SiSa",
   ],
   authors: [{ name: site.legalName }],
@@ -60,7 +59,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0c1420",
+  themeColor: "#101c29",
   colorScheme: "light",
 };
 
@@ -78,7 +77,7 @@ export default function RootLayout({
       <body className="min-h-dvh">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-ink"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-btn focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-btn-ink"
         >
           Skip to content
         </a>

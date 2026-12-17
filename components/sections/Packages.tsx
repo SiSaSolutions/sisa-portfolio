@@ -1,121 +1,132 @@
 import { ArrowRight, Check } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
-import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { HoverLift } from "@/components/motion/HoverLift";
+import { InterestLink } from "@/components/ui/InterestLink";
 import { packages } from "@/data/packages";
+import { customWork, servicesHeading } from "@/data/services";
 import { cn } from "@/lib/cn";
 
+/** Maps each package to its contact-form interest value. */
+const interestFor: Record<string, string> = {
+  "Landing Page": "landing-page",
+  "Business Website": "business-website",
+  "Site Care": "site-care",
+};
+
+/**
+ * Ivory Services & pricing. Custom websites lead; prices, features and terms
+ * come unchanged from data/packages.ts. Tiers sit in one quiet comparison with
+ * hairline rules rather than lifted cards.
+ */
 export function Packages() {
   return (
-    <section id="pricing" className="py-28 md:py-40">
+    <section
+      id="services"
+      data-surface="light"
+      aria-labelledby="services-title"
+      className="border-t border-line py-24 md:py-32"
+    >
       <Container>
-        <SectionHeading
-          eyebrow="Packages"
-          title="Straightforward pricing to start from."
-          description="Clear starting points, not one-size-fits-all templates. Every project is quoted individually — these are the tiers most businesses begin with."
-        />
+        <div className="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-10">
+          <SectionHeading
+            id="services-title"
+            eyebrow={servicesHeading.eyebrow}
+            title={servicesHeading.title}
+            className="lg:col-span-5"
+          />
+          <p className="lead lg:col-span-6 lg:col-start-7 lg:self-end">
+            {servicesHeading.description}
+          </p>
+        </div>
 
-        <RevealGroup stagger={0.09} className="mt-16 grid grid-cols-1 items-stretch gap-6 md:mt-20 lg:grid-cols-3">
-          {packages.map((pkg) => (
-            <RevealItem key={pkg.name} className="h-full">
-              <HoverLift className="h-full">
-                <div
-                  className={cn(
-                    "relative flex h-full flex-col rounded-[var(--radius-lg)] border p-8 transition-shadow duration-300 ease-[var(--ease-out-soft)]",
-                    pkg.featured
-                      ? "border-accent/40 bg-elevated shadow-accent ring-1 ring-accent/25 hover:shadow-[0_1px_2px_rgba(20,29,43,0.05),0_26px_56px_-24px_rgba(168,93,51,0.6)]"
-                      : "border-line bg-surface shadow-card hover:border-line-strong hover:shadow-card-hover",
-                  )}
-                >
-                  {pkg.featured ? (
-                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-accent/30 bg-accent px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-accent-ink shadow-sm">
-                      Most popular
-                    </span>
-                  ) : null}
+        <ul className="mt-16 grid grid-cols-1 border-t border-line md:mt-20 lg:grid-cols-3 lg:border-b">
+          {packages.map((pkg, i) => (
+            <li
+              key={pkg.name}
+              className={cn(
+                "relative flex flex-col border-b border-line py-10 lg:border-b-0 lg:px-8 lg:py-12",
+                i === 0 && "lg:pl-0",
+                i === packages.length - 1 && "lg:pr-0",
+                i > 0 && "lg:border-l",
+              )}
+            >
+              {pkg.featured ? (
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 -top-px h-0.5 bg-link lg:left-8 lg:right-8"
+                />
+              ) : null}
+              <div className="flex items-baseline justify-between gap-4">
+                <h3 className="text-lg font-semibold text-ink">{pkg.name}</h3>
+                {pkg.featured ? (
+                  <span className="eyebrow">Recommended</span>
+                ) : null}
+              </div>
+              <p className="body-copy mt-3">{pkg.tagline}</p>
 
-                  <h3 className="text-lg font-semibold text-ink">{pkg.name}</h3>
-
-                  <p className="mt-3 text-sm leading-relaxed text-muted">
-                    {pkg.tagline}
-                  </p>
-
-                  <p className="mt-7 flex items-baseline gap-1.5">
-                    <span className="whitespace-nowrap font-display text-[2.1rem] font-medium leading-none tracking-tight text-ink sm:text-[2.6rem]">
-                      {pkg.priceLabel}
-                    </span>
-                    {pkg.cadence ? (
-                      <span className="text-sm text-faint">{pkg.cadence}</span>
-                    ) : null}
-                  </p>
-
-                  <div className="mt-7 hairline" aria-hidden />
-
-                  <ul className="mt-7 flex flex-1 flex-col gap-3.5">
-                    {pkg.features.map((feature) => (
-                      <li
-                        key={feature}
-                        className="flex items-start gap-3 text-sm leading-relaxed text-muted"
-                      >
-                        <Check
-                          size={15}
-                          strokeWidth={2.25}
-                          aria-hidden
-                          className={cn(
-                            "mt-0.5 shrink-0",
-                            pkg.featured ? "text-accent-text" : "text-bronze",
-                          )}
-                        />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-
-                  {pkg.footnote ? (
-                    <p className="mt-6 border-t border-line pt-5 text-xs leading-relaxed text-faint">
-                      {pkg.footnote}
-                    </p>
-                  ) : null}
-
-                  <Button
-                    href="#contact"
-                    variant={pkg.featured ? "primary" : "secondary"}
-                    className="mt-8 w-full"
-                  >
-                    {pkg.ctaLabel ?? "Start a project"}
-                  </Button>
-                </div>
-              </HoverLift>
-            </RevealItem>
-          ))}
-        </RevealGroup>
-
-        <Reveal delay={0.1}>
-          <div className="mt-14 flex flex-col gap-8 rounded-[var(--radius-lg)] border border-line bg-surface p-8 shadow-card md:mt-16 md:flex-row md:items-center md:justify-between md:gap-12 md:p-10">
-            <div className="max-w-xl">
-              <span className="flex items-center gap-3">
-                <span aria-hidden className="h-px w-6 bg-accent-text/60" />
-                <span className="eyebrow">Custom projects</span>
-              </span>
-              <h3 className="mt-4 font-display text-2xl font-medium tracking-tight text-ink">
-                Have something more ambitious in mind?
-              </h3>
-              <p className="mt-3 text-pretty text-sm leading-relaxed text-muted">
-                For custom workflows, portals, integrations, internal tools, or
-                more tailored product work, every project is scoped around your
-                goals, users, and requirements.
+              <p className="mt-8 flex flex-wrap items-baseline gap-x-2">
+                <span className="font-display text-[2.5rem] leading-none tracking-tight text-ink">
+                  {pkg.priceLabel}
+                </span>
+                {pkg.cadence ? (
+                  <span className="text-sm text-muted">{pkg.cadence}</span>
+                ) : null}
               </p>
-            </div>
-            <Button href="#contact" variant="secondary" className="shrink-0">
-              Start a conversation
-              <ArrowRight
-                size={16}
-                className="transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover/btn:translate-x-0.5"
-              />
-            </Button>
+
+              <ul className="mt-8 flex flex-1 flex-col gap-3">
+                {pkg.features.map((feature) => (
+                  <li
+                    key={feature}
+                    className="flex items-start gap-3 text-[0.9375rem] leading-6 text-muted"
+                  >
+                    <Check
+                      size={16}
+                      strokeWidth={2}
+                      aria-hidden
+                      className="mt-1 shrink-0 text-link"
+                    />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+
+              {pkg.footnote ? (
+                <p className="mt-8 text-sm leading-6 text-muted">
+                  {pkg.footnote}
+                </p>
+              ) : null}
+
+              <InterestLink
+                href="/#contact"
+                interest={interestFor[pkg.name] ?? "not-sure"}
+                variant={pkg.featured ? "primary" : "secondary"}
+                className="mt-8 self-start"
+              >
+                {pkg.ctaLabel ?? "Start a project"}
+                {pkg.ctaLabel?.includes(pkg.name) ? null : (
+                  <span className="sr-only">: {pkg.name}</span>
+                )}
+                <ArrowRight size={16} aria-hidden />
+              </InterestLink>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-14 grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:gap-x-10">
+          <h3 className="display-3 text-ink lg:col-span-5">{customWork.title}</h3>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <p className="body-copy">{customWork.description}</p>
+            <InterestLink
+              href="/#contact"
+              interest="custom-project"
+              variant="quiet"
+              className="mt-4"
+            >
+              {customWork.ctaLabel}
+              <ArrowRight size={16} aria-hidden />
+            </InterestLink>
           </div>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

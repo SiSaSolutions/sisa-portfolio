@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Lock } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
+import { INTEREST_EVENT } from "@/components/ui/InterestLink";
 import { cn } from "@/lib/cn";
-import { site, socials } from "@/data/site";
+import { site } from "@/data/site";
 import {
   INTEREST_OPTIONS,
   contactDefaults,
@@ -69,7 +69,7 @@ export function Contact() {
         },
         "error-callback": () => setTurnstileToken(null),
         "expired-callback": () => setTurnstileToken(null),
-        theme: "light",
+        theme: "dark",
       });
     }
 
@@ -91,6 +91,19 @@ export function Contact() {
     }
     script.addEventListener("load", render);
     return () => script?.removeEventListener("load", render);
+  }, []);
+
+  // Package links elsewhere on the page preselect the interest field.
+  useEffect(() => {
+    const allowed = new Set(INTEREST_OPTIONS.map((o) => o.value));
+    function onInterest(e: Event) {
+      const value = (e as CustomEvent<string>).detail;
+      if (!allowed.has(value)) return;
+      setValues((prev) => ({ ...prev, interest: value }));
+      setErrors((prev) => ({ ...prev, interest: undefined }));
+    }
+    window.addEventListener(INTEREST_EVENT, onInterest);
+    return () => window.removeEventListener(INTEREST_EVENT, onInterest);
   }, []);
 
   function resetTurnstile() {
@@ -183,81 +196,55 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="section-dark grain relative overflow-hidden py-28 md:py-40">
-      <div
-        aria-hidden
-        className="glow-ambient -bottom-72 left-[-15%] h-[560px] w-[720px] opacity-40"
-      />
-      <Container className="relative">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+    <section
+      id="contact"
+      data-surface="dark"
+      aria-labelledby="contact-title"
+      className="section-dark py-24 md:py-32"
+    >
+      <Container>
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-x-10">
           {/* Invitation */}
           <div className="lg:col-span-5">
-            <Reveal className="flex flex-col gap-6">
-              <span className="flex items-center gap-3">
-                <span aria-hidden className="h-px w-6 bg-accent-text/60" />
-                <span className="eyebrow">Contact</span>
+            <p className="eyebrow">Contact</p>
+            <h2 id="contact-title" className="display-2 mt-5 text-ink">
+              Tell me about your project.
+            </h2>
+            <p className="lead mt-6">
+              Share a little about your business and what you’d like your
+              website to do. I read every message and reply personally.
+            </p>
+            <p className="body-copy mt-4">
+              A first conversation is simply a chance to see whether we’re a
+              good fit.
+            </p>
+
+            <p className="mt-8 text-sm text-muted">Prefer email?</p>
+            <a
+              href={`mailto:${site.email}`}
+              className="text-link mt-1 inline-flex min-h-11 items-center gap-2 text-base"
+            >
+              {site.email}
+              <ArrowUpRight size={16} aria-hidden />
+            </a>
+
+            <p className="mt-8 flex items-start gap-2.5 border-t border-line pt-6 text-sm leading-6 text-muted">
+              <Lock size={15} aria-hidden className="mt-1 shrink-0" />
+              <span>
+                Your details are used only to reply to your inquiry. They reach
+                me by email and a private notification, and are never sold or
+                used for marketing. See the{" "}
+                <a href="/privacy" className="text-link">
+                  privacy policy
+                </a>
+                .
               </span>
-              <h2 className="display-2 text-balance text-ink">
-                Have a project in mind? Let&apos;s talk.
-              </h2>
-              <p className="text-lg leading-relaxed text-muted text-pretty">
-                Tell me a little about your business and what you&apos;re trying
-                to build. I read every message and reply personally.
-              </p>
-              <p className="text-base leading-relaxed text-muted text-pretty">
-                Full-stack websites, web applications, and digital experiences
-                — from first conversation through launch.
-              </p>
-
-              <a
-                href={`mailto:${site.email}`}
-                className="group inline-flex w-fit items-center gap-2 text-base text-ink transition-colors hover:text-accent-text"
-              >
-                <span className="link-underline">{site.email}</span>
-                <ArrowUpRight
-                  size={16}
-                  className="transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </a>
-
-              <ul className="flex flex-wrap gap-x-6 gap-y-2">
-                {socials
-                  .filter((s) => s.href.startsWith("http"))
-                  .map((s) => (
-                    <li key={s.label}>
-                      <a
-                        href={s.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-ink"
-                      >
-                        {s.label}
-                        <ArrowUpRight size={13} />
-                      </a>
-                    </li>
-                  ))}
-              </ul>
-
-              <p className="flex items-start gap-2 text-xs leading-relaxed text-faint">
-                <Lock size={14} className="mt-0.5 shrink-0" />
-                <span>
-                  Your details are used only to respond to your inquiry. Nothing
-                  is stored or shared. See our{" "}
-                  <a
-                    href="/privacy"
-                    className="underline underline-offset-2 hover:text-muted"
-                  >
-                    privacy policy
-                  </a>
-                  .
-                </span>
-              </p>
-            </Reveal>
+            </p>
           </div>
 
           {/* Form */}
           <div className="lg:col-span-7">
-            <Reveal delay={0.1}>
+            <div>
               {submitted ? (
                 <SuccessPanel
                   name={values.firstName}
@@ -272,7 +259,8 @@ export function Contact() {
                 <form
                   noValidate
                   onSubmit={handleSubmit}
-                  className="relative rounded-[var(--radius-xl)] border border-line bg-surface p-6 shadow-panel md:p-9"
+                  aria-labelledby="contact-title"
+                  className="relative rounded-[var(--radius-image)] border border-line bg-raised p-6 md:p-9"
                 >
                   <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <Field label="First name" name="firstName" error={errors.firstName} required>
@@ -288,6 +276,7 @@ export function Contact() {
                         onChange={(e) => update("firstName", e.target.value)}
                         onBlur={() => handleBlur("firstName")}
                         aria-invalid={!!errors.firstName}
+                        aria-required="true"
                         aria-describedby={errors.firstName ? "firstName-error" : undefined}
                         className={inputClass(!!errors.firstName)}
                       />
@@ -306,6 +295,7 @@ export function Contact() {
                         onChange={(e) => update("lastName", e.target.value)}
                         onBlur={() => handleBlur("lastName")}
                         aria-invalid={!!errors.lastName}
+                        aria-required="true"
                         aria-describedby={errors.lastName ? "lastName-error" : undefined}
                         className={inputClass(!!errors.lastName)}
                       />
@@ -330,6 +320,7 @@ export function Contact() {
                         onChange={(e) => update("email", e.target.value)}
                         onBlur={() => handleBlur("email")}
                         aria-invalid={!!errors.email}
+                        aria-required="true"
                         aria-describedby={errors.email ? "email-error" : undefined}
                         className={inputClass(!!errors.email)}
                       />
@@ -378,6 +369,7 @@ export function Contact() {
                         onChange={(e) => update("interest", e.target.value)}
                         onBlur={() => handleBlur("interest")}
                         aria-invalid={!!errors.interest}
+                        aria-required="true"
                         aria-describedby={errors.interest ? "interest-error" : undefined}
                         className={selectClass(!!errors.interest)}
                       >
@@ -410,6 +402,7 @@ export function Contact() {
                         onChange={(e) => update("message", e.target.value)}
                         onBlur={() => handleBlur("message")}
                         aria-invalid={!!errors.message}
+                        aria-required="true"
                         aria-describedby={errors.message ? "message-error" : undefined}
                         className={cn(inputClass(!!errors.message), "resize-y")}
                         placeholder="What are you looking to build, and what does success look like?"
@@ -448,11 +441,11 @@ export function Contact() {
                   {/* Accessible submit-failure announcements */}
                   <div aria-live="assertive" aria-atomic="true">
                     {serverError ? (
-                      <p role="alert" className="mt-6 text-sm text-accent-text">
+                      <p role="alert" className="mt-6 text-sm leading-6 text-error">
                         {serverError} You can also email me directly at{" "}
                         <a
                           href={`mailto:${site.email}`}
-                          className="underline underline-offset-2"
+                          className="underline underline-offset-2 hover:text-ink"
                         >
                           {site.email}
                         </a>
@@ -462,8 +455,8 @@ export function Contact() {
                   </div>
 
                   <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-xs text-faint">
-                      Prefer email? Reach me directly at {site.email}.
+                    <p className="text-sm text-muted">
+                      <span aria-hidden className="text-error">*</span> Required
                     </p>
                     <Button
                       type="submit"
@@ -478,7 +471,7 @@ export function Contact() {
                   </div>
                 </form>
               )}
-            </Reveal>
+            </div>
           </div>
         </div>
       </Container>
@@ -493,23 +486,32 @@ function SuccessPanel({
   name: string;
   onReset: () => void;
 }) {
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  // The submit button disappears on success; move focus to the confirmation.
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, []);
+
   return (
-    <div className="flex flex-col items-start gap-5 rounded-[var(--radius-lg)] border border-accent/30 bg-accent/5 p-8 md:p-10">
-      <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-accent text-accent-ink">
-        <Check size={22} />
+    <div
+      role="status"
+      className="flex flex-col items-start gap-5 rounded-[var(--radius-image)] border border-success bg-raised p-8 md:p-10"
+    >
+      <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-success text-success">
+        <Check size={22} aria-hidden />
       </span>
       <div>
-        <h3 className="display-3 text-ink">
+        <h3
+          ref={headingRef}
+          tabIndex={-1}
+          className="display-3 text-ink focus:outline-none"
+        >
           Thanks{name ? `, ${name.trim().split(/\s+/)[0]}` : ""}.
         </h3>
-        <p className="mt-2 max-w-md text-muted">
-          Your message is on its way — I read every inquiry and will reply
-          personally, usually within a day or two. Prefer email? Reach me any time
-          at{" "}
-          <a
-            href={`mailto:${site.email}`}
-            className="text-ink underline underline-offset-2 hover:text-accent-text"
-          >
+        <p className="body-copy mt-2 max-w-md">
+          Your message is on its way. I read every inquiry and will reply
+          personally. If you think of something else, you can email me at{" "}
+          <a href={`mailto:${site.email}`} className="text-link">
             {site.email}
           </a>
           .
@@ -543,17 +545,21 @@ function Field({
     <div className={cn("flex flex-col gap-2", className)}>
       <label
         htmlFor={name}
-        className="flex items-center gap-2 text-sm font-medium text-ink"
+        className="flex items-baseline gap-2 text-sm font-medium text-ink"
       >
         {label}
         {optional ? (
-          <span className="text-xs font-normal text-faint">optional</span>
+          <span className="text-sm font-normal text-muted">(optional)</span>
         ) : null}
-        {required ? <span className="text-accent-text">*</span> : null}
+        {required ? (
+          <span aria-hidden className="text-error">
+            *
+          </span>
+        ) : null}
       </label>
       {children}
       {error ? (
-        <p id={`${name}-error`} role="alert" className="text-xs text-accent-text">
+        <p id={`${name}-error`} role="alert" className="text-sm text-error">
           {error}
         </p>
       ) : null}
@@ -562,10 +568,10 @@ function Field({
 }
 
 function inputClass(hasError: boolean): string {
-  // Focus is the cool accent's moment: teal border + soft teal halo.
+  // Focus uses the surface's focus token: border plus a 2px ring.
   return cn(
-    "w-full rounded-[var(--radius-md)] border bg-base px-3.5 py-2.5 text-sm text-ink placeholder:text-faint transition-[border-color,box-shadow] duration-200 focus:border-cool/80 focus:outline-none focus:[box-shadow:0_0_0_3px_color-mix(in_oklab,var(--color-cool)_28%,transparent)]",
-    hasError ? "border-accent/60" : "border-line-strong hover:border-faint/50",
+    "min-h-11 w-full rounded-[var(--radius-control)] border bg-sunken px-3.5 py-2.5 text-base text-ink placeholder:text-muted transition-[border-color,box-shadow] duration-200 focus:outline-none focus-visible:border-focus focus-visible:[box-shadow:0_0_0_2px_var(--color-focus)] focus:border-focus focus:[box-shadow:0_0_0_2px_var(--color-focus)]",
+    hasError ? "border-error" : "border-line-strong hover:border-ink",
   );
 }
 

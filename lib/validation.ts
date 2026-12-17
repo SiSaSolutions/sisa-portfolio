@@ -13,11 +13,15 @@ import type { SelectOption } from "@/types";
  * rejected) for the human-entered fields.
  */
 
+// The site's CSP forbids eval. Zod v4 otherwise probes `new Function` to decide
+// whether to JIT-compile parsers; the probe is caught, but the browser still
+// reports a CSP violation. Interpreted parsing is plenty fast for one form.
+z.config({ jitless: true });
+
 export const INTEREST_OPTIONS: SelectOption[] = [
   { value: "landing-page", label: "Landing Page" },
   { value: "business-website", label: "Business Website" },
   { value: "site-care", label: "Site Care" },
-  { value: "local-tech-support", label: "Local Technology Support" },
   { value: "custom-project", label: "Custom Project" },
   { value: "not-sure", label: "Not sure yet" },
 ];

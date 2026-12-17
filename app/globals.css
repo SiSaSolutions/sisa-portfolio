@@ -1,70 +1,62 @@
 @import "tailwindcss";
 
 /*
- * SiSa design system — "Midnight & Copper"
- * ----------------------------------------
- * Editorial product-studio identity. Paper-and-ink light sections carry a
- * deep ink-navy text voice; high-impact sections (Hero, Selected Work,
- * Contact, Footer) opt into `.section-dark`, a cinematic midnight-navy
- * re-scope of the same tokens. One warm accent (copper) leads the eye to
- * CTAs and key metadata; one cool accent (sea-glass teal) is reserved for
- * interaction feedback — focus rings, form focus, nav markers. All tokens
- * live here so the brand can be retuned in one place.
+ * SiSa design system — Midnight & Ivory
+ * -------------------------------------
+ * One continuous site told across two surfaces. Ivory (the light base) is
+ * where visitors examine the work and meet Eddie; Midnight (`.section-dark`)
+ * opens and closes the story. Both surfaces share ONE set of semantic tokens:
+ * `.section-dark` re-scopes their values, so every component is written once
+ * and reads correctly on either surface.
+ *
+ * Copper is the single accent: deeper on Ivory, lighter on Midnight, tuned so
+ * links, buttons and focus rings meet WCAG 2.2 AA on their own surface.
+ * Feedback states (error / success) use their own hues so they never read as
+ * decoration. Ratios are verified by docs/redesign-verification.md.
  */
 
 @theme {
-  /* Surfaces — warm paper page, raised near-whites above it */
-  --color-base: #f4f2ec;
-  --color-surface: #fbfaf6;
-  --color-surface-2: #ebe8df;
-  --color-elevated: #ffffff;
+  /* Surfaces */
+  --color-canvas: #f8f6ef; /* Ivory */
+  --color-raised: #fffdf8; /* form fields, raised panels */
+  --color-sunken: #efebe1; /* quiet inset (image mats) */
 
-  /* Hairlines / borders — soft mineral greys */
-  --color-line: #e1ddd1;
-  --color-line-strong: #cbc6b8;
+  /* Text */
+  --color-ink: #142638;
+  --color-muted: #4a5666;
 
-  /* Text hierarchy — deep ink navy down to slate blue-grey (all AA on paper) */
-  --color-ink: #141d2b;
-  --color-muted: #4c5566;
-  --color-faint: #5d6575;
+  /* Lines — `line` is decorative (hairlines); `line-strong` bounds controls */
+  --color-line: #ddd7ca;
+  --color-line-strong: #807b70;
 
-  /* Accent — rich copper. CTAs, eyebrows, price highlights, warm hover edges */
-  --color-accent: #a85d33; /* solid fills */
-  --color-accent-strong: #8f4b27; /* hover / active on fills */
-  --color-accent-text: #8f4e2a; /* accent applied to text; re-scoped on dark */
-  --color-accent-ink: #fff9f2; /* warm off-white text on copper fills */
+  /* Accent copper — links, eyebrows, focus */
+  --color-link: #914821;
+  --color-link-hover: #6f3415;
+  --color-focus: #914821;
 
-  /* Oxidized copper — muted metallic for numbering and quiet details */
-  --color-bronze: #96522b;
+  /* Primary button */
+  --color-btn: #914821;
+  --color-btn-ink: #fffaf3;
+  --color-btn-hover: #6f3415;
 
-  /* Cool accent — sea-glass teal, reserved for interaction states only:
-     focus rings, form focus, nav active marker, link-underline feedback */
-  --color-cool: #2a6f68;
+  /* Feedback */
+  --color-error: #a3261b;
+  --color-success: #2b6a45;
+  --color-disabled: #57544e;
 
   /* Fonts (values injected at runtime by next/font on <html>) */
   --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", monospace;
 
-  /* Radii */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.625rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
+  /* Radii — one image radius, one control radius */
+  --radius-image: 0.375rem;
+  --radius-control: 0.5rem;
 
-  /* Elevation — shared shadow vocabulary (resting, hover, hero panels) */
-  --shadow-card: 0 1px 2px rgba(20, 29, 43, 0.04),
-    0 10px 28px -14px rgba(20, 29, 43, 0.14);
-  --shadow-card-hover: 0 1px 2px rgba(20, 29, 43, 0.05),
-    0 20px 44px -20px rgba(20, 29, 43, 0.28);
-  --shadow-panel: 0 1px 2px rgba(20, 29, 43, 0.04),
-    0 28px 64px -28px rgba(20, 29, 43, 0.3);
-  --shadow-accent: 0 1px 2px rgba(20, 29, 43, 0.04),
-    0 18px 40px -22px rgba(168, 93, 51, 0.5);
+  /* Elevation — one soft image shadow */
+  --shadow-image: 0 1px 2px rgba(16, 28, 41, 0.06),
+    0 24px 48px -24px rgba(16, 28, 41, 0.28);
 
-  /* Motion */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 @layer base {
@@ -80,20 +72,18 @@
     -webkit-text-size-adjust: 100%;
     scrollbar-gutter: stable;
     scroll-behavior: smooth;
-    /* Offset anchor landings so sections clear the fixed header (h-16 = 64px,
-       md h-20 = 80px) with ~16px breathing room. Single source of truth for
-       every anchor jump: nav clicks, smooth scroll, and hash deep-links. */
-    scroll-padding-top: 5rem;
+    /* Anchor landings clear the fixed header (h-16 / md:h-20). */
+    scroll-padding-top: 4.5rem;
   }
 
   @media (min-width: 768px) {
     html {
-      scroll-padding-top: 6rem;
+      scroll-padding-top: 5.5rem;
     }
   }
 
   body {
-    background-color: var(--color-base);
+    background-color: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -102,64 +92,86 @@
   }
 
   ::selection {
-    background-color: color-mix(in oklab, var(--color-accent) 24%, transparent);
+    background-color: color-mix(in oklab, var(--color-link) 22%, transparent);
     color: var(--color-ink);
   }
 
-  /* Visible, consistent keyboard focus everywhere — the cool accent's job */
+  /* One visible focus treatment everywhere, re-scoped per surface. */
   :focus-visible {
-    outline: 2px solid var(--color-cool);
-    outline-offset: 2px;
-    border-radius: var(--radius-sm);
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 
-  /* Respect users who prefer less motion */
   @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
     *,
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
     }
   }
 }
 
 @layer components {
   /*
-   * Dark, high-impact section — cinematic midnight navy. Re-scopes the palette
-   * so descendant components built on --color-ink / --color-surface /
-   * --color-line / .eyebrow invert automatically. Accent *fills* stay copper;
-   * accent *text* brightens for legibility. Cool teal lifts for dark surfaces.
+   * Midnight surface. Re-scopes the same semantic tokens so descendants invert
+   * automatically. Values tuned for AA on #101c29.
    */
   .section-dark {
-    --color-base: #0c1420;
-    --color-surface: #111c2c;
-    --color-surface-2: #17243a;
-    --color-elevated: #1d2b42;
-    --color-line: #223247;
-    --color-line-strong: #34475f;
-    --color-ink: #f0ede5;
-    --color-muted: #a9b2c0;
-    --color-faint: #8d98a9;
-    --color-accent-text: #d9a06b;
-    --color-bronze: #cda271;
-    --color-cool: #7fbfb6;
+    --color-canvas: #101c29;
+    --color-raised: #16263a;
+    --color-sunken: #0b1520;
+    --color-ink: #faf5ed;
+    --color-muted: #b9c1cc;
+    --color-line: #26374b;
+    --color-line-strong: #7a8a9e;
+    --color-link: #efb587;
+    --color-link-hover: #f8d4b4;
+    --color-focus: #efb587;
+    --color-btn: #efb587;
+    --color-btn-ink: #101c29;
+    --color-btn-hover: #f8d4b4;
+    --color-error: #ffab9e;
+    --color-success: #94d8ab;
+    --color-disabled: #9aa4b1;
+    --shadow-image: 0 1px 2px rgba(0, 0, 0, 0.3),
+      0 28px 56px -24px rgba(0, 0, 0, 0.6);
 
-    /* Elevation reads differently on dark — deeper, softer plumes */
-    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.2),
-      0 12px 32px -14px rgba(0, 0, 0, 0.55);
-    --shadow-card-hover: 0 1px 2px rgba(0, 0, 0, 0.25),
-      0 24px 52px -20px rgba(0, 0, 0, 0.7);
-    --shadow-panel: 0 1px 2px rgba(0, 0, 0, 0.25),
-      0 32px 72px -28px rgba(0, 0, 0, 0.75);
-
-    background-color: var(--color-base);
+    color-scheme: dark;
+    background-color: var(--color-canvas);
     color: var(--color-ink);
   }
 
-  /* Page gutter + max content width, applied consistently across sections */
+  /* Explicit Ivory scope, for Ivory elements nested inside Midnight. */
+  .section-light {
+    --color-canvas: #f8f6ef;
+    --color-raised: #fffdf8;
+    --color-sunken: #efebe1;
+    --color-ink: #142638;
+    --color-muted: #4a5666;
+    --color-line: #ddd7ca;
+    --color-line-strong: #807b70;
+    --color-link: #914821;
+    --color-link-hover: #6f3415;
+    --color-focus: #914821;
+    --color-btn: #914821;
+    --color-btn-ink: #fffaf3;
+    --color-btn-hover: #6f3415;
+    --color-error: #a3261b;
+    --color-success: #2b6a45;
+    --color-disabled: #57544e;
+
+    color-scheme: light;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  /* Page gutter + max content width — the shared alignment lines. */
   .container-edge {
     width: 100%;
     margin-inline: auto;
@@ -173,159 +185,105 @@
     }
   }
 
-  /* Small uppercase sans eyebrow label used above section headings */
+  /* ---- One type scale ---- */
+
   .eyebrow {
     font-family: var(--font-sans);
-    font-size: 0.71875rem; /* 11.5px */
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--color-accent-text);
+    color: var(--color-link);
   }
 
-  /* Fluid editorial display type — expressive at the hero, calm elsewhere */
   .display-1 {
     font-family: var(--font-display);
-    font-weight: 500;
+    font-weight: 400;
     line-height: 1.02;
-    letter-spacing: -0.025em;
-    font-size: clamp(2.75rem, 1.45rem + 4.8vw, 5rem);
+    letter-spacing: -0.03em;
+    font-size: clamp(2.75rem, 1.6rem + 3.6vw, 4.25rem);
+    text-wrap: balance;
   }
 
   .display-2 {
     font-family: var(--font-display);
-    font-weight: 500;
-    line-height: 1.06;
-    letter-spacing: -0.018em;
-    font-size: clamp(2rem, 1.35rem + 2.8vw, 3.35rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.022em;
+    font-size: clamp(2rem, 1.45rem + 2.3vw, 3.25rem);
+    text-wrap: balance;
   }
 
   .display-3 {
     font-family: var(--font-display);
-    font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-    font-size: clamp(1.4rem, 1.15rem + 1.2vw, 2rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+    font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+    text-wrap: balance;
   }
 
-  /* Hairline divider */
-  .hairline {
-    height: 1px;
-    width: 100%;
-    background: linear-gradient(
-      to right,
-      transparent,
-      var(--color-line-strong),
-      transparent
-    );
+  .lead {
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--color-muted);
+    text-wrap: pretty;
   }
 
-  /*
-   * Hairline divider with the SiSa mark centered on it — the motif applied as
-   * a quiet structural detail. Expects a mark element as the only child.
-   */
-  .divider-motif {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    color: var(--color-accent-text);
+  .body-copy {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-muted);
+    text-wrap: pretty;
   }
 
-  .divider-motif::before,
-  .divider-motif::after {
-    content: "";
-    height: 1px;
-    flex: 1;
-    background: linear-gradient(
-      to right,
-      transparent,
-      var(--color-line-strong),
-      transparent
-    );
+  /* Serif italic emphasis in copper — used once per headline at most. */
+  .emphasis {
+    font-style: italic;
+    color: var(--color-link);
   }
 
-  /*
-   * Animated paired-line underline — interaction feedback, so it draws in the
-   * cool accent. Slides from the left on hover / focus.
-   */
-  .link-underline {
-    background-image: linear-gradient(var(--color-cool), var(--color-cool));
-    background-repeat: no-repeat;
-    background-position: 0 100%;
-    background-size: 0% 1.5px;
-    transition: background-size 0.3s var(--ease-out-soft);
+  /* ---- Links ---- */
+
+  /* Quiet text link: copper underline that thickens on hover/focus. */
+  .text-link {
+    color: var(--color-ink);
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-link);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    transition:
+      color 0.2s,
+      text-decoration-thickness 0.2s;
   }
 
-  .link-underline:hover,
-  .link-underline:focus-visible {
-    background-size: 100% 1.5px;
+  .text-link:hover,
+  .text-link:focus-visible {
+    color: var(--color-link-hover);
+    text-decoration-thickness: 2px;
   }
 
-  /*
-   * Atmosphere — quiet texture and light. Each is a decorative overlay meant
-   * for `position: relative` parents; all are non-interactive.
-   */
+  /* ---- One image treatment ---- */
 
-  /* Soft photographic grain. Barely-there on light, slightly stronger on dark. */
-  .grain::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    border-radius: inherit;
-    opacity: 0.5;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.05'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  .shot {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-image);
+    border: 1px solid var(--color-line);
+    background-color: var(--color-sunken);
+    box-shadow: var(--shadow-image);
   }
 
-  .section-dark .grain::before {
-    opacity: 0.9;
+  /* ---- Restrained reveal (progressive enhancement, see Reveal.tsx) ---- */
+
+  [data-reveal] {
+    transition:
+      opacity 0.7s var(--ease-out-soft),
+      transform 0.7s var(--ease-out-soft);
   }
 
-  /*
-   * Faint architectural grid — fine linework that fades out radially so it
-   * reads as drafting-paper structure, not decoration.
-   */
-  .bg-grid-arch {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image: linear-gradient(
-        var(--color-line) 1px,
-        transparent 1px
-      ),
-      linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
-    background-size: 72px 72px;
-    mask-image: radial-gradient(
-      ellipse 90% 80% at 60% 0%,
-      black 0%,
-      transparent 70%
-    );
-    opacity: 0.55;
-  }
-
-  /* Slow ambient glow — one soft light source, drifting almost imperceptibly. */
-  .glow-ambient {
-    position: absolute;
-    pointer-events: none;
-    border-radius: 9999px;
-    background: radial-gradient(
-      circle at center,
-      color-mix(in oklab, var(--color-accent) 14%, transparent),
-      transparent 65%
-    );
-    filter: blur(48px);
-    animation: glow-drift 18s var(--ease-in-out-soft) infinite alternate;
-  }
-
-  @keyframes glow-drift {
-    from {
-      transform: translate3d(-4%, -2%, 0) scale(1);
-      opacity: 0.7;
-    }
-    to {
-      transform: translate3d(4%, 3%, 0) scale(1.08);
-      opacity: 1;
-    }
+  [data-reveal="pending"] {
+    opacity: 0;
+    transform: translateY(10px);
   }
 }

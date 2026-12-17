@@ -1,99 +1,65 @@
 import { Container } from "@/components/ui/Container";
-import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
+import { Reveal } from "@/components/ui/Reveal";
+import { Mark } from "@/components/brand/Mark";
 import { about } from "@/data/about";
-import { AboutHeadshot } from "@/components/sections/AboutHeadshot";
 
+/**
+ * Ivory About. Meets the person behind the work through direct statements and
+ * a concrete example, not a portrait. Consolidates the former hero process
+ * panel, Process section and About narrative into one place.
+ */
 export function About() {
   return (
     <section
       id="about"
-      className="border-y border-line bg-surface py-28 md:py-40"
+      data-surface="light"
+      aria-labelledby="about-title"
+      className="border-t border-line py-24 md:py-32"
     >
       <Container>
-        {/*
-         * Desktop: headshot rail on the left spanning both rows, header and
-         * narrative on the right. Mobile: headline first, then photo, then
-         * narrative (natural DOM order).
-         */}
-        <div className="grid grid-cols-1 gap-y-12 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-16">
-          {/* Header */}
-          <Reveal className="flex flex-col gap-5 lg:col-span-8 lg:col-start-5">
-            <span className="flex items-center gap-3">
-              <span aria-hidden className="h-px w-6 bg-accent-text/60" />
-              <span className="eyebrow">{about.eyebrow}</span>
-            </span>
-            <h2 className="display-2 text-balance text-ink">
+        <div className="grid grid-cols-1 gap-y-12 lg:grid-cols-12 lg:gap-x-10">
+          <div className="lg:col-span-5">
+            <p className="eyebrow">{about.eyebrow}</p>
+            <h2 id="about-title" className="display-2 mt-5 text-ink">
               {about.headline}
             </h2>
-          </Reveal>
-
-          {/* Headshot + compact credibility */}
-          <div className="lg:col-span-4 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-            <Reveal delay={0.05} variant="scale" className="lg:sticky lg:top-28">
-              <AboutHeadshot />
-            </Reveal>
           </div>
 
-          {/* Narrative, integrated depth, principles */}
-          <div className="lg:col-span-8 lg:col-start-5">
-            <Reveal delay={0.05} className="flex flex-col gap-5">
-              <p className="max-w-2xl text-lg leading-relaxed text-muted text-pretty">
-                {about.intro}
-              </p>
-              {about.narrative.map((paragraph, index) => (
-                <p
-                  key={index}
-                  className="max-w-2xl text-lg leading-relaxed text-muted text-pretty"
+          <div className="lg:col-span-7 lg:pt-10">
+            <p className="lead text-ink">{about.intro}</p>
+
+            <Reveal as="ol" className="mt-12 divide-y divide-line border-y border-line">
+              {about.howIWork.map((item) => (
+                <li
+                  key={item.title}
+                  className="grid grid-cols-1 gap-y-2 py-7 sm:grid-cols-[14rem_1fr] sm:gap-x-8"
                 >
-                  {paragraph}
-                </p>
+                  <h3 className="text-base font-semibold leading-7 text-ink">
+                    {item.title}
+                  </h3>
+                  <p className="body-copy">{item.body}</p>
+                </li>
               ))}
             </Reveal>
 
-            {/* Integrated engineering depth — editorial list, no cards */}
-            <div className="mt-14">
-              <Reveal>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-faint">
-                  {about.depth.label}
-                </h3>
-              </Reveal>
-              <RevealGroup as="ul" stagger={0.08} className="mt-3 flex flex-col divide-y divide-line border-t border-line">
-                {about.depth.groups.map((group, index) => (
-                  <RevealItem
-                    as="li"
-                    key={group.title}
-                    className="group grid grid-cols-1 gap-2 py-7 md:grid-cols-12 md:gap-8"
-                  >
-                    <div className="flex items-baseline gap-4 md:col-span-4">
-                      <span
-                        aria-hidden
-                        className="font-display text-sm font-medium tabular-nums text-bronze"
-                      >
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <h4 className="font-display text-xl font-medium leading-snug text-ink">
-                        {group.title}
-                      </h4>
-                    </div>
-                    <div className="md:col-span-8">
-                      <p className="max-w-xl text-sm leading-relaxed text-muted text-pretty">
-                        {group.description}
-                      </p>
-                      <p className="mt-2.5 text-xs leading-relaxed tracking-wide text-faint">
-                        {group.stack}
-                      </p>
-                    </div>
-                  </RevealItem>
-                ))}
-              </RevealGroup>
+            <div className="mt-10 flex gap-4">
+              <Mark size={20} className="mt-1 text-link" />
+              <p className="body-copy">
+                <span className="font-semibold text-ink">
+                  {about.example.label}:{" "}
+                </span>
+                {about.example.body}
+              </p>
             </div>
 
-            {/* Principles — single compact callout */}
-            <Reveal delay={0.1} className="mt-4 border-t border-line pt-9">
-              <p className="max-w-xl font-display text-xl font-medium leading-relaxed text-ink text-pretty">
-                {about.principles}
-              </p>
-            </Reveal>
+            <ul
+              aria-label="Experience and credentials"
+              className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-6 text-sm text-muted"
+            >
+              {about.credentials.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
           </div>
         </div>
       </Container>

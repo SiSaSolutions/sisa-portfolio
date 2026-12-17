@@ -30,19 +30,24 @@ const url = process.env.URL || "http://localhost:3000";
 
 const viewports = [
   { name: "desktop", width: 1440, height: 900 },
-  { name: "tablet", width: 834, height: 1112 },
+  { name: "tablet", width: 768, height: 1024 },
   { name: "mobile", width: 390, height: 844 },
 ];
 
 // Homepage sections. Each (section × breakpoint) is one stable target.
 const sections = [
   ["hero", "#top"],
+  ["work", "#work"],
   ["about", "#about"],
   ["services", "#services"],
-  ["pricing", "#pricing"],
-  ["work", "#work"],
-  ["process", "#process"],
   ["contact", "#contact"],
+];
+
+// Other routes, captured full-page per breakpoint.
+const routes = [
+  ["case-fork-and-flower", "/work/fork-and-flower-designs"],
+  ["case-clark-spine", "/work/clark-spine"],
+  ["privacy", "/privacy"],
 ];
 
 // Explicitly configured extra states (theme / motion). Add intentionally only —
@@ -58,6 +63,7 @@ function canonicalFiles() {
   for (const vp of viewports) {
     files.add(`home-${vp.name}.png`);
     for (const [name] of sections) files.add(`${name}-${vp.name}.png`);
+    for (const [name] of routes) files.add(`${name}-${vp.name}.png`);
   }
   for (const s of states) files.add(`${s.name}.png`);
   return files;
@@ -88,6 +94,8 @@ if (process.argv.includes("--prune-only")) {
 async function fireReveals(page) {
   // Scroll through the page so every reveal-on-scroll animation has fired.
   await page.evaluate(async () => {
+    // Instant scrolling, so captures never land mid smooth-scroll.
+    document.documentElement.style.scrollBehavior = "auto";
     const step = window.innerHeight / 2;
     for (let y = 0; y <= document.body.scrollHeight; y += step) {
       window.scrollTo(0, y);
@@ -100,7 +108,10 @@ async function fireReveals(page) {
 
 // Import Playwright lazily so `--prune-only` works without it installed.
 const { chromium } = await import("playwright");
-const browser = await chromium.launch();
+// CHROMIUM_PATH optionally points at an already-installed Chromium build.
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH || undefined,
+});
 
 // Default captures: full page + each section, per breakpoint.
 for (const vp of viewports) {
@@ -115,6 +126,18 @@ for (const vp of viewports) {
     fullPage: true,
     animations: "disabled",
   });
+
+  for (const [name, path] of routes) {
+    await page.goto(new URL(path, url).href, { waitUntil: "networkidle" });
+    await fireReveals(page);
+    await page.screenshot({
+      path: join(OUT_DIR, `${name}-${vp.name}.png`),
+      fullPage: true,
+      animations: "disabled",
+    });
+  }
+  await page.goto(url, { waitUntil: "networkidle" });
+  await fireReveals(page);
 
   // Hide the fixed header for per-section shots: as a fixed element it would
   // otherwise float across the middle of a tall section's element screenshot.

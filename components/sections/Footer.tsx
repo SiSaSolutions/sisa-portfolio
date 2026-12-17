@@ -4,98 +4,83 @@ import { Container } from "@/components/ui/Container";
 import { Mark } from "@/components/brand/Mark";
 import { nav, site, socials } from "@/data/site";
 
+/** Midnight footer — continues the Contact surface to close the story. */
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    // Midnight bookend — one plane lighter than the contact section above it
-    <footer className="section-dark border-t border-line bg-surface">
-      <Container className="py-20">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+    <footer data-surface="dark" className="section-dark border-t border-line">
+      <Container className="py-14 md:py-16">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <span className="inline-flex items-center gap-2 font-display text-2xl font-semibold tracking-tight text-ink">
-              <Mark size={22} className="text-accent-text" />
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center gap-2 font-display text-2xl text-ink"
+            >
+              <Mark size={22} className="text-link" />
               {site.name}
-            </span>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-              {site.description}
+            </Link>
+            <p className="mt-3 max-w-sm text-sm leading-6 text-muted">
+              {site.ownerName} · {site.professionalTitle}. Websites for local
+              businesses and independent professionals.
             </p>
             <a
               href={`mailto:${site.email}`}
-              className="group mt-6 inline-flex items-center gap-2 text-sm text-ink transition-colors hover:text-accent-text"
+              className="text-link mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm"
             >
-              <span className="link-underline">{site.email}</span>
-              <ArrowUpRight
-                size={14}
-                className="transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
+              {site.email}
+              <ArrowUpRight size={14} aria-hidden />
             </a>
           </div>
 
-          <div className="md:col-span-3 md:col-start-7">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-faint">
-              Explore
-            </h3>
-            <ul className="mt-4 flex flex-col gap-3">
+          <nav aria-label="Footer" className="md:col-span-3 md:col-start-7">
+            <h2 className="text-sm font-semibold text-ink">Explore</h2>
+            <ul className="mt-3 flex flex-col">
               {nav.map((item) => (
                 <li key={item.href}>
-                  <a
+                  <Link
                     href={item.href}
-                    className="link-underline text-sm text-muted transition-colors hover:text-ink"
+                    className="inline-flex min-h-10 items-center text-sm text-muted transition-colors hover:text-ink"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           <div className="md:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-faint">
-              Elsewhere
-            </h3>
-            <ul className="mt-4 flex flex-col gap-3">
+            <h2 className="text-sm font-semibold text-ink">Elsewhere</h2>
+            <ul className="mt-3 flex flex-col">
               {socials.map((item) => (
                 <li key={item.label}>
                   <a
                     href={item.href}
-                    target={item.href.startsWith("http") ? "_blank" : undefined}
-                    rel={
-                      item.href.startsWith("http")
-                        ? "noopener noreferrer"
-                        : undefined
-                    }
-                    className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-ink"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-10 items-center gap-1.5 text-sm text-muted transition-colors hover:text-ink"
                   >
                     {item.label}
-                    {item.href.startsWith("http") ? (
-                      <ArrowUpRight size={13} />
-                    ) : null}
+                    <ArrowUpRight size={13} aria-hidden />
+                    <span className="sr-only">(opens in a new tab)</span>
                   </a>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/privacy"
+                  className="inline-flex min-h-10 items-center text-sm text-muted transition-colors hover:text-ink"
+                >
+                  Privacy policy
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
 
-        <div className="divider-motif mt-16" aria-hidden>
-          <Mark size={16} />
-        </div>
-
-        <div className="mt-8 flex flex-col gap-4 text-sm text-faint sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            &copy; {year} {site.legalName}. All rights reserved.
-          </p>
-          <div className="flex items-center gap-6">
-            <Link href="/privacy" className="transition-colors hover:text-ink">
-              Privacy
-            </Link>
-            <span className="inline-flex items-center gap-1.5">
-              <Mark size={13} className="text-accent-text" />
-              Built with Next.js
-            </span>
-          </div>
-        </div>
+        <p className="mt-12 border-t border-line pt-6 text-sm text-muted">
+          &copy; {year} {site.legalName}
+        </p>
       </Container>
     </footer>
   );
