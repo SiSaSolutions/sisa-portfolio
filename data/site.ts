@@ -12,7 +12,7 @@ export const site = {
   /** Canonical production URL. Set NEXT_PUBLIC_SITE_URL in production. */
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   /** Public contact address used for direct email links. */
-  email: "hello@sisasolutions.com",
+  email: "hello@sisa.dev",
   locale: "en_US",
 } as const;
 

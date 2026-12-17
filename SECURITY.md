@@ -146,7 +146,7 @@ Next.js updates its bundled `postcss`.
 
 ## How to report a security issue
 
-Please email **security@sisasolutions.com** with details and reproduction steps.
+Please email **security@sisa.dev** with details and reproduction steps.
 Do not open a public issue for security reports. We aim to acknowledge reports
 promptly.
 
