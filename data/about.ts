@@ -8,28 +8,26 @@ export const about = {
   eyebrow: "About",
   headline: "The person you talk to is the person who builds it.",
   intro:
-    "I’m Eddie, a senior software engineer with more than 11 years of professional experience. SiSa is my independent practice. I listen to what you need, shape the design, write the code and launch the site myself.",
+    "I’m Eddie. I’ve been a software engineer for over 11 years, and I started SiSa to help local businesses get a website they’re happy with, without having to figure out the tech themselves.",
+  story:
+    "You’re good at what you do, and that’s where your time should go. I’ll take care of the rest. If anything’s confusing along the way, just ask. I’m happy to explain things as many times as it takes.",
   howIWork: [
     {
-      title: "You work with me directly",
-      body: "There are no account managers or handoffs. The questions you answer in our first conversation shape every decision that follows.",
+      title: "You see it as it’s built",
+      body: "I share progress at meaningful points, so you react to real pages, not descriptions of them. Feedback is welcome throughout, and refining the design, wording and details is a normal part of the work.",
     },
     {
-      title: "You see it take shape",
-      body: "I build in focused stages and share progress at meaningful points, so you react to real pages, not descriptions of them.",
+      title: "Bigger changes are agreed first",
+      body: "If the plan grows, such as new pages, new features or reworking something you already approved, we talk through any extra cost or time and you decide before I start.",
     },
     {
       title: "Launch is careful, and I stay reachable",
-      body: "We launch once everything is confirmed working, and I remain available for follow-up fixes and future improvements.",
+      body: "We go live only once everything has been checked and is working, and I’m easy to reach after that.",
     },
   ],
-  example: {
-    label: "For example",
-    body: "Fork & Flower’s launch came with a written guide to how her domain, hosting and inquiry emails fit together, so Ashley has a reference for what runs her site and where each piece lives.",
-  },
   credentials: [
-    "11+ years of professional software engineering",
-    "B.S. Information Technology, NJIT",
-    "HackerRank certified in Angular",
+    { label: "Experience", value: "11+ years of professional software engineering" },
+    { label: "Education", value: "B.S. Information Technology, NJIT" },
+    { label: "Certification", value: "HackerRank certified in Angular" },
   ],
 } as const;

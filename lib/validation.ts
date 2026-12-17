@@ -19,7 +19,7 @@ import type { SelectOption } from "@/types";
 z.config({ jitless: true });
 
 export const INTEREST_OPTIONS: SelectOption[] = [
-  { value: "landing-page", label: "Landing Page" },
+  { value: "landing-page", label: "One-Page Website" },
   { value: "business-website", label: "Business Website" },
   { value: "site-care", label: "Site Care" },
   { value: "custom-project", label: "Custom Project" },

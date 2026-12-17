@@ -74,6 +74,8 @@ export interface Project {
 /** A pricing package / engagement tier shown in the Services section. */
 export interface Package {
   name: string;
+  /** Contact-form interest value this package preselects (INTEREST_OPTIONS). */
+  interest: string;
   /** Anchor price label, e.g. "from $600". */
   priceLabel: string;
   /** Optional cadence suffix, e.g. "/mo" or "one-time". */
@@ -82,12 +84,14 @@ export interface Package {
   tagline: string;
   /** Concrete deliverables included. */
   features: string[];
-  /** Highlight this tier as the recommended/most-popular option. */
+  /** Gives this offer the primary call-to-action button. */
   featured?: boolean;
   /** Call-to-action label. Defaults to "Start a project". */
   ctaLabel?: string;
   /** Optional pricing clarification shown below the feature list. */
   footnote?: string;
+  /** Optional inline link after the footnote, preselecting a contact interest. */
+  footnoteLink?: { label: string; interest: string };
 }
 
 /** A client testimonial. Only real, attributable, approved quotes ship. */
