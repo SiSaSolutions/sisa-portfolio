@@ -58,3 +58,6 @@ skills-lock.json
 # imagery review captures — regenerate with scripts/review-work.mjs
 /docs/imagery-review/before/
 /docs/imagery-review/after/
+
+# agent task notes and reports — see AGENTS.md
+/.context/
